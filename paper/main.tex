@@ -1,0 +1,610 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\OT}{OT}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bOne}{\mathbf{1}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\op}{\mathrm{op}}
+
+\title[Schoenberg--Feydy Positivity Trichotomy of Sinkhorn Divergences]{%
+The Exact Schoenberg--Feydy Positivity Trichotomy, Flat Zero-Loci, and Critical Regularization Phase Transitions of Sinkhorn Divergences}
+
+\author{Lluis Eriksson}
+\address{Independent Researcher, AIRR Science}
+\email{editor@airr.science}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, 50-digit tables, figures, and verification suite archived at \url{https://github.com/lluiseriksson/sinkhorn-positivity-trichotomy} (release tag \texttt{v1.0.0}).}
+
+\subjclass[2020]{Primary 49Q22, 46E22; Secondary 15B48, 05C12, 90C25}
+\keywords{Sinkhorn divergence, entropic optimal transport, Schoenberg's theorem, conditionally negative definite cost, Gibbs kernel, Hadamard powers, re-entrant phase transition}
+
+\begin{document}
+
+\begin{abstract}
+Debiased Sinkhorn divergences $S_\varepsilon(\alpha,\beta)=\mathrm{OT}_\varepsilon(\alpha,\beta)-\frac{1}{2}\mathrm{OT}_\varepsilon(\alpha,\alpha)-\frac{1}{2}\mathrm{OT}_\varepsilon(\beta,\beta)$ interpolate between optimal transport ($\varepsilon\to 0^+$) and maximum mean discrepancies ($\varepsilon\to\infty$). A foundational theorem of Feydy, S\'ejourn\'e, Vialard, Amari, Trouv\'e, and Peyr\'e (2019) proves that if the Gibbs kernel $K_\varepsilon=(e^{-C_{ij}/\varepsilon})$ is strictly positive definite, then $S_\varepsilon$ is non-negative and strictly positive definite ($S_\varepsilon(\alpha,\beta)>0$ for $\alpha\neq\beta$). Whether positive semidefiniteness of $K_\varepsilon$ is also \emph{necessary}, what happens on the singular boundary $\lambda_{\min}(K_\varepsilon)=0$, and how positivity behaves as a function of $\varepsilon$ for non-Euclidean and graph costs have remained uncharacterized.
+
+We establish the complete converse and a sharp three-way positivity trichotomy for every finite symmetric cost matrix $C=C^\top\in\mathbb{R}^{n\times n}$ and every $\varepsilon>0$. First, using gauge-fixed Legendre duality and the implicit function theorem, we derive the exact diagonal Hessian of $S_\varepsilon$ along antisymmetric perturbations $(\mu+t\eta,\mu-t\eta)$ in terms of the normalized symmetric Sinkhorn self-coupling $S_\mu=D_\mu^{-1/2}P_\mu D_\mu^{-1/2}$:
+\[
+\left.\frac{d^2}{dt^2}\right|_{t=0} S_\varepsilon(\mu+t\eta,\mu-t\eta)
+\;=\; 4\varepsilon\,\tilde{\eta}^\top \frac{S_\mu}{I-S_\mu^2}\,\tilde{\eta}
+\qquad (\tilde{\eta}:=D_\mu^{-1/2}\eta\perp\sqrt{\mu}).
+\]
+Second, combining this Hessian formula with Sylvester's law of inertia for the congruence between $S_\mu$ and $K_\varepsilon$, we prove the exact Schoenberg--Feydy trichotomy: (i) $S_\varepsilon(\alpha,\beta)>0$ for all $\alpha\neq\beta$ if and only if $K_\varepsilon\succ 0$; (ii) $S_\varepsilon\ge 0$ with a non-trivial zero-locus if and only if $K_\varepsilon\succeq 0$ is singular, in which case $S_\varepsilon(\alpha,\beta)=0$ holds if and only if $u_\alpha-u_\beta\in\ker(K_\varepsilon)$, generating flat affine zero-loci; and (iii) $\inf_{\alpha,\beta} S_\varepsilon(\alpha,\beta)<0$ if and only if $\lambda_{\min}(K_\varepsilon)<0$, in which case negativity already occurs infinitesimally along the diagonal at \emph{every} strictly positive measure $\mu\in\Delta_n^+$. Third, by Schoenberg's theorem, universal positivity ($S_\varepsilon\ge 0$ for all $\varepsilon>0$) holds if and only if $C$ is conditionally negative definite; for complete bipartite graph metrics $K_{m,n}$ ($(m-1)(n-1)\ge 2$) we prove the exact critical threshold $\varepsilon_c(K_{m,n})=2/\log((m-1)(n-1))$, while for super-quadratic costs $|x-y|^p$ ($p>2$) we prove $\varepsilon_c(p)=\frac{1}{(p-2)\log 2}+\frac{3}{2}+O(p-2)$ as $p\to 2^+$ on $\{0,1,2\}$ and deduce continuum collapse: on every compact interval $[0,L]$ ($L>0$), $S_\varepsilon$ attains strictly negative values for \emph{every} $\varepsilon>0$. Fourth, we prove that $\mathcal{B}_+(C):=\{\beta>0:S_{1/\beta}\ge 0\}$ is a closed additive subsemigroup of $(0,\infty)$ via the Schur product theorem, yet—contrary to naive intuition—positivity is \emph{not} monotone in $\varepsilon$: using FitzGerald--Horn Hadamard powers of cosine Gram matrices, we construct explicit $n\times n$ costs ($n\ge 4$) exhibiting open re-entrant positivity islands separated from the low-$\varepsilon$ positive phase by an intermediate negative-divergence gap.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Entropic optimal transport (EOT) replaces the linear program of classical Monge--Kantorovich optimal transport by a strictly convex Kullback--Leibler regularized problem~\cite{Cuturi2013,PeyreCuturi2019}: on a finite space $X=\{1,\dots,n\}$ equipped with a symmetric cost matrix $C=C^\top\in\R^{n\times n}$ and regularization parameter $\eps>0$,
+\begin{equation}
+\label{eq:ot-eps-def}
+\OT_\eps(\alpha,\beta) \;:=\; \min_{\pi\in\Pi(\alpha,\beta)} \Bigl\{\langle C,\pi\rangle + \eps\KL(\pi\|\alpha\otimes\beta)\Bigr\},
+\qquad \alpha,\beta\in\Delta_n,
+\end{equation}
+where $\Delta_n:=\{\alpha\in\R_{\ge 0}^n : \sum_{i=1}^n\alpha_i=1\}$ is the probability simplex, $\Pi(\alpha,\beta):=\{\pi\in\R_{\ge 0}^{n\times n}:\pi\bOne=\alpha,\,\pi^\top\bOne=\beta\}$, and $\KL(\pi\|\alpha\otimes\beta):=\sum_{i,j}\pi_{ij}\log\frac{\pi_{ij}}{\alpha_i\beta_j}$ (with $0\log 0=0$). Because $\OT_\eps(\alpha,\alpha)$ is generally non-zero and $\alpha\mapsto\OT_\eps(\alpha,\beta)$ is not minimized at $\alpha=\beta$, Genevay, Peyr\'e, and Cuturi~\cite{GenevayPeyreCuturi2018} and Feydy et al.~\cite{FeydyEtAl2019} introduced the debiased \emph{Sinkhorn divergence}:
+\begin{equation}
+\label{eq:sinkhorn-div-def}
+S_\eps(\alpha,\beta) \;:=\; \OT_\eps(\alpha,\beta) - \frac{1}{2}\OT_\eps(\alpha,\alpha) - \frac{1}{2}\OT_\eps(\beta,\beta).
+\end{equation}
+Sinkhorn divergences interpolate smoothly between classical optimal transport $\lim_{\eps\to 0^+}S_\eps(\alpha,\beta)=\OT_0(\alpha,\beta)$ and the squared energy distance $\lim_{\eps\to\infty}S_\eps(\alpha,\beta)=-\frac{1}{2}(\alpha-\beta)^\top C(\alpha-\beta)$. In~\cite{FeydyEtAl2019} (see also~\cite{LavenantEtAl2024} for the local Riemannian geometry when $K_\eps\succ 0$), it was proved that if the Gibbs kernel
+\begin{equation}
+\label{eq:gibbs-def}
+K_\eps \;:=\; \bigl(e^{-C_{ij}/\eps}\bigr)_{i,j=1}^n \;\in\; \R_{>0}^{n\times n}
+\end{equation}
+is strictly positive definite ($K_\eps\succ 0$), then $S_\eps$ is non-negative and strictly positive definite: $S_\eps(\alpha,\beta)\ge 0$ with equality if and only if $\alpha=\beta$.
+
+This sufficient condition naturally raises three fundamental mathematical questions:
+\begin{enumerate}
+\item \emph{Sharpness and Converse:} Is positive semidefiniteness of $K_\eps$ also \emph{necessary} for $S_\eps\ge 0$? Equivalently, can a non-PSD Gibbs kernel ever still generate a non-negative Sinkhorn divergence?
+\item \emph{Boundary Geometry and Non-CND Metrics:} What happens at the exact singular boundary $\lambda_{\min}(K_\eps)=0$, and what are the exact critical regularization thresholds $\eps_c(C)$ for canonical non-negative-type graph metrics (such as $K_{m,n}$) and super-quadratic Euclidean powers $|x-y|^p$ ($p>2$)?
+\item \emph{Monotonicity in $\eps$:} Since $\lim_{\eps\to 0^+}S_\eps(\alpha,\beta)=\OT_0(\alpha,\beta)\ge 0$ for every metric cost, if $S_{\eps_0}\ge 0$ at some regularization $\eps_0>0$, must $S_\eps\ge 0$ hold for all smaller $\eps\in(0,\eps_0)$?
+\end{enumerate}
+
+In this paper we answer all three questions completely and sharply.
+
+\subsection*{Overview of Main Results}
+\begin{itemize}
+\item \textbf{Exact Diagonal Hessian (Theorem~\ref{thm:hessian}).} For any symmetric $C=C^\top\in\R^{n\times n}$, any $\eps>0$, any $\mu\in\Delta_n^+:=\{\mu\in\Delta_n:\mu_i>0\,\forall i\}$, and any $\eta\in\bOne^\perp$,
+\[
+\left.\frac{d^2}{dt^2}\right|_{t=0} S_\eps(\mu+t\eta,\mu-t\eta) \;=\; 4\eps\,\tilde{\eta}^\top \frac{S_\mu}{I-S_\mu^2}\,\tilde{\eta},
+\]
+where $P_\mu=\diag(u_\mu)K_\eps\diag(u_\mu)$ is the unique symmetric Sinkhorn self-coupling of $\mu$, $S_\mu:=D_\mu^{-1/2}P_\mu D_\mu^{-1/2}$, and $\tilde{\eta}:=D_\mu^{-1/2}\eta\perp\sqrt{\mu}$. Because every non-principal eigenvalue $\lambda_k(S_\mu)$ lies in $(-1,1)$, the curvature factor $\lambda_k/(1-\lambda_k^2)$ has the exact same sign as $\lambda_k(S_\mu)$.
+
+\item \textbf{The Exact Schoenberg--Feydy Positivity Trichotomy (Theorem~\ref{thm:trichotomy}).} For every symmetric $C=C^\top\in\R^{n\times n}$ and every $\eps>0$:
+\begin{enumerate}
+\item[(i)] $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta\in\Delta_n$ $\iff$ $K_\eps\succ 0$;
+\item[(ii)] $S_\eps\ge 0$ globally with $S_\eps(\alpha,\beta)=0$ for some $\alpha\neq\beta$ $\iff$ $K_\eps\succeq 0$ and $\ker(K_\eps)\neq\{0\}$; moreover, for $K_\eps\succeq 0$, the exact zero-locus is $\{(\alpha,\beta)\in\Delta_n\times\Delta_n : u_\alpha-u_\beta\in\ker(K_\eps)\}$, which contains open flat affine families in $\Delta_n^+$ as well as disjoint-support boundary pairs;
+\item[(iii)] $\inf_{\alpha,\beta\in\Delta_n}S_\eps(\alpha,\beta)<0$ $\iff$ $\lambda_{\min}(K_\eps)<0$ (and negativity already occurs infinitesimally along the diagonal at \emph{every} interior measure $\mu\in\Delta_n^+$ simultaneously, by Sylvester's law of inertia).
+\end{enumerate}
+
+\item \textbf{Universal Positivity, Exact Graph Thresholds, and Continuum Collapse (Theorem~\ref{thm:schoenberg-graphs} and Theorem~\ref{thm:power-collapse}).} By Schoenberg's theorem~\cite{Schoenberg1938}, $S_\eps\ge 0$ for all $\eps>0$ if and only if $C$ is conditionally negative definite (CND). For complete bipartite graphs $K_{m,n}$ ($m,n\ge 2$) with shortest-path metric, universal positivity holds if and only if $K_{2,2}=C_4$; for all $(m-1)(n-1)\ge 2$, the exact critical threshold is $\eps_c(K_{m,n})=2/\log((m-1)(n-1))$, yielding the universal upper bound $\eps_c(G)\le 2/\log((m-1)(n-1))$ for any graph $G$ containing $K_{m,n}$ isometrically. For super-quadratic power costs $|x-y|^p$ ($p>2$) on $\{0,1,2\}$, we derive the exact transcendental phase curve $\eps_c(p)$ with sharp asymptotics $\eps_c(p)=\frac{1}{(p-2)\log 2}+\frac{3}{2}+O(p-2)$ as $p\to 2^+$ and $\eps_c(p)=\frac{2}{\log 2}+O(2^{-2^{p-1}})$ as $p\to\infty$, and prove \emph{continuum collapse}: on every compact subset $X\subset\R^d$ containing a non-degenerate line segment, $S_\eps$ with cost $\|x-y\|^p$ ($p>2$) attains strictly negative values for \emph{every} $\eps>0$, despite converging pointwise to $W_p^p\ge 0$ as $\eps\to 0^+$.
+
+\item \textbf{Additive Positivity Semigroup and FitzGerald--Horn Re-Entrant Islands (Theorem~\ref{thm:semigroup} and Theorem~\ref{thm:reentrant}).} Via the Schur product theorem, $\cB_+(C):=\{\beta>0:S_{1/\beta}\ge 0\text{ on }\Delta_n\times\Delta_n\}$ is a closed additive subsemigroup of $(0,\infty)$ containing $[\beta_{\crit}(C),\infty)$ whenever $C_{ii}=0<C_{ij}$ ($i\neq j$). Strikingly, positivity is \emph{not} monotone in $\eps$: using FitzGerald--Horn Hadamard powers~\cite{FitzGeraldHorn1977} of perturbed $4\times 4$ cosine Gram matrices $A_\delta=(1-\delta)A_0+\delta I_4$, we prove via the exact identity $A_\delta^{\circ\beta}=(1-\delta)^\beta A_0^{\circ\beta}+(1-(1-\delta)^\beta)I_4$ that for every $n\ge 4$ there exist symmetric zero-diagonal costs $C\ge 0$ whose positivity set $\{\eps>0:S_\eps>0\text{ off-diagonal}\}$ is disconnected, featuring an open high-$\eps$ positivity island strictly separated from the low-$\eps$ positive phase by a re-entrant negative-divergence gap.
+\end{itemize}
+
+\section{Dual Structure and the Exact Diagonal Hessian of $S_\eps$}
+\label{sec:hessian}
+
+Throughout, $C=C^\top\in\R^{n\times n}$ ($n\ge 2$) is an arbitrary real symmetric matrix, $\eps>0$, and $K_\eps=(e^{-C_{ij}/\eps})_{i,j=1}^n\in\R_{>0}^{n\times n}$ is symmetric with strictly positive entries. Denote the Hadamard (entrywise) product by $x\odot y$, the all-ones vector by $\bOne\in\R^n$, and the Shannon entropy by $H(\alpha):=-\sum_{i=1}^n\alpha_i\log\alpha_i$ (with $0\log 0=0$).
+
+\begin{lemma}[Dual representation and marginal-entropy cancellation]
+\label{lem:dual}
+Define the convex conjugate pair on $\R^n\times\R^n$ and $\Delta_n\times\Delta_n$:
+\begin{align}
+\Phi_\eps^*(f,g) &\;:=\; \eps\,\bigl\langle e^{f/\eps},\,K_\eps e^{g/\eps}\bigr\rangle, \label{eq:phi-star}\\
+\Phi_\eps(\alpha,\beta) &\;:=\; \sup_{f,g\in\R^n}\Bigl\{\langle f,\alpha\rangle + \langle g,\beta\rangle - \Phi_\eps^*(f,g)\Bigr\}. \label{eq:phi-def}
+\end{align}
+Then for all $\alpha,\beta\in\Delta_n$,
+\begin{equation}
+\label{eq:ot-phi-rel}
+\OT_\eps(\alpha,\beta) \;=\; \Phi_\eps(\alpha,\beta) + \eps + \eps H(\alpha) + \eps H(\beta),
+\end{equation}
+and consequently the Sinkhorn divergence satisfies the exact identity
+\begin{equation}
+\label{eq:S-phi-id}
+S_\eps(\alpha,\beta) \;=\; \Phi_\eps(\alpha,\beta) - \frac{1}{2}\Phi_\eps(\alpha,\alpha) - \frac{1}{2}\Phi_\eps(\beta,\beta)
+\qquad \forall\,\alpha,\beta\in\Delta_n.
+\end{equation}
+Moreover, for every $\alpha\in\Delta_n$ there exists a unique vector $u_\alpha\in\R_{\ge 0}^n$ with $\supp(u_\alpha)=\supp(\alpha)$ satisfying
+\begin{equation}
+\label{eq:sym-sinkhorn}
+u_\alpha \odot (K_\eps u_\alpha) \;=\; \alpha,
+\qquad
+u_\alpha^\top K_\eps u_\alpha \;=\; 1,
+\qquad
+\Phi_\eps(\alpha,\alpha) \;=\; 2\eps\sum_{i\in\supp(\alpha)}\alpha_i\log(u_\alpha)_i - \eps.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $\pi\in\Pi(\alpha,\beta)$, expanding $\KL(\pi\|\alpha\otimes\beta)=\sum_{i,j}\pi_{ij}\log\pi_{ij} + H(\alpha) + H(\beta)$ yields
+\[
+\OT_\eps(\alpha,\beta) \;=\; \min_{\pi\in\Pi(\alpha,\beta)}\Bigl\{\langle C,\pi\rangle + \eps\sum_{i,j}\pi_{ij}(\log\pi_{ij}-1)\Bigr\} + \eps + \eps H(\alpha) + \eps H(\beta).
+\]
+For any dual pair $f,g\in\R^n$, minimizing $\sum_{i,j}\bigl(C_{ij}\pi_{ij}+\eps\pi_{ij}(\log\pi_{ij}-1)-f_i\pi_{ij}-g_j\pi_{ij}\bigr)$ over $\pi_{ij}\ge 0$ gives the unique stationarity condition $\pi_{ij}=e^{(f_i+g_j-C_{ij})/\eps}=e^{f_i/\eps}K_{\eps,ij}e^{g_j/\eps}$, yielding dual objective $\langle f,\alpha\rangle + \langle g,\beta\rangle - \Phi_\eps^*(f,g)$. By Fenchel--Rockafellar strong duality on $\supp(\alpha)\times\supp(\beta)$ (noting that for $i\notin\supp(\alpha)$, sending $f_i\to-\infty$ drives $e^{f_i/\eps}\to 0$ without affecting $\langle f,\alpha\rangle$, so the supremum over $\R^n\times\R^n$ coincides with the support-restricted dual), the minimization equals $\Phi_\eps(\alpha,\beta)$, proving~\eqref{eq:ot-phi-rel}. Substituting~\eqref{eq:ot-phi-rel} into~\eqref{eq:sinkhorn-div-def}, both $\eps$ and the marginal entropies $\eps H(\alpha),\eps H(\beta)$ cancel identically, establishing~\eqref{eq:S-phi-id}. Finally, for $\alpha=\beta$ with $I:=\supp(\alpha)$, Sinkhorn's theorem on the strictly positive symmetric matrix $K_\eps|_{I\times I}$ yields a unique positive scaling $(u_\alpha)_I\in\R_{>0}^{|I|}$ solving $(u_\alpha)_i\sum_{j\in I}K_{\eps,ij}(u_\alpha)_j=\alpha_i$ for $i\in I$ (see~\cite{Sinkhorn1964,PeyreCuturi2019}). Extending by $(u_\alpha)_i:=0$ for $i\notin I$ gives $u_\alpha\odot(K_\eps u_\alpha)=\alpha$ on all of $\{1,\dots,n\}$, hence $u_\alpha^\top K_\eps u_\alpha = \sum_{i\in I}\alpha_i=1$, and evaluating the dual optimum $(f_i,f_j)=(\eps\log(u_\alpha)_i,\eps\log(u_\alpha)_j)$ on $I$ yields~\eqref{eq:sym-sinkhorn}.
+\end{proof}
+
+\begin{remark}
+Notice that the sign of the marginal entropy term in $\OT_\eps(\alpha,\beta)=\Phi_\eps(\alpha,\beta)+\eps+\eps H(\alpha)+\eps H(\beta)$ is $+\eps(H(\alpha)+H(\beta))$, and regardless of whether one regularizes with $\KL(\pi\|\alpha\otimes\beta)$ or negative Shannon entropy $\sum_{i,j}\pi_{ij}(\log\pi_{ij}-1)$, the debiased Sinkhorn divergence $S_\eps(\alpha,\beta)$ is identically equal to $\Phi_\eps(\alpha,\beta)-\frac{1}{2}\Phi_\eps(\alpha,\alpha)-\frac{1}{2}\Phi_\eps(\beta,\beta)$.
+\end{remark}
+
+We now compute the exact second variation of $S_\eps$ along the diagonal of $\Delta_n^+\times\Delta_n^+$.
+
+\begin{theorem}[Exact diagonal Hessian of the Sinkhorn divergence]
+\label{thm:hessian}
+Let $C=C^\top\in\R^{n\times n}$ and $\eps>0$. Fix any $\mu\in\Delta_n^+$ with symmetric Sinkhorn scaling $u_\mu\in\R_{>0}^n$ ($u_\mu\odot(K_\eps u_\mu)=\mu$), symmetric optimal self-coupling $P_\mu:=\diag(u_\mu)K_\eps\diag(u_\mu)$, and normalized symmetric Markov operator
+\[
+S_\mu \;:=\; D_\mu^{-1/2} P_\mu D_\mu^{-1/2}, \qquad D_\mu:=\diag(\mu).
+\]
+Then:
+\begin{enumerate}
+\item[(a)] $S_\mu$ is symmetric with simple principal eigenvalue $\lambda_1(S_\mu)=1$ (eigenvector $\sqrt{\mu}$), and all remaining eigenvalues satisfy $\lambda_2(S_\mu),\dots,\lambda_n(S_\mu)\in(-1,1)$.
+\item[(b)] The function $(\alpha,\beta)\mapsto S_\eps(\alpha,\beta)$ is $C^\infty$ on $\Delta_n^+\times\Delta_n^+$, and for every tangent vector $\eta\in\bOne^\perp$ with $\tilde{\eta}:=D_\mu^{-1/2}\eta\perp\sqrt{\mu}$,
+\begin{equation}
+\label{eq:exact-hessian}
+\left.\frac{d^2}{dt^2}\right|_{t=0} S_\eps(\mu+t\eta,\mu-t\eta)
+\;=\; 4\eps\,\tilde{\eta}^\top \frac{S_\mu}{I-S_\mu^2}\,\tilde{\eta}
+\;=\; 4\eps\sum_{k=2}^n \frac{\lambda_k(S_\mu)}{1-\lambda_k(S_\mu)^2}\,\langle\tilde{\eta},v_k\rangle^2,
+\end{equation}
+where $\{v_2,\dots,v_n\}$ is an orthonormal eigenbasis of $S_\mu$ on $\sqrt{\mu}^\perp$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Since $P_\mu=P_\mu^\top$ has strictly positive entries and $P_\mu\bOne=\mu$, the matrix $S_\mu=D_\mu^{-1/2}P_\mu D_\mu^{-1/2}$ is symmetric, entrywise strictly positive, and satisfies $S_\mu\sqrt{\mu}=\sqrt{\mu}$. By the Perron--Frobenius theorem for strictly positive matrices, $\lambda_1(S_\mu)=1$ is a simple eigenvalue and every other eigenvalue satisfies $|\lambda_k(S_\mu)|<1$ (strict inequality $<1$ holds in particular against $-1$ because every entry of $S_\mu$ is strictly positive, so $S_\mu$ is primitive).
+
+\emph{Proof of (b).} Fix the $(2n-1)$-dimensional gauge hyperplane $\cG:=\{(f,g)\in\R^n\times\R^n:\langle f-g,\bOne\rangle=0\}$. For any $(\alpha,\beta)\in\Delta_n^+\times\Delta_n^+$, the dual objective $\langle f,\alpha\rangle+\langle g,\beta\rangle-\Phi_\eps^*(f,g)$ is invariant under $(f,g)\mapsto(f+c\bOne,g-c\bOne)$ and attains its unique maximizer $(f(\alpha,\beta),g(\alpha,\beta))\in\cG$ as the unique solution in $\cG$ of the first-order optimality system
+\begin{equation}
+\label{eq:grad-system}
+\nabla\Phi_\eps^*(f,g) \;=\; \Bigl(e^{f/\eps}\odot(K_\eps e^{g/\eps}),\; e^{g/\eps}\odot(K_\eps e^{f/\eps})\Bigr) \;=\; (\alpha,\beta).
+\end{equation}
+At the symmetric point $(\mu,\mu)$, the unique solution is $(f_0,f_0)$ with $e^{f_0/\eps}=u_\mu$. Differentiating $\nabla\Phi_\eps^*$ at $(f_0,f_0)$ gives the $2n\times 2n$ block Hessian
+\[
+H_0 \;:=\; \nabla^2\Phi_\eps^*(f_0,f_0) \;=\; \frac{1}{\eps}\begin{pmatrix} D_\mu & P_\mu \\ P_\mu & D_\mu \end{pmatrix}.
+\]
+In the orthogonal decomposition into symmetric vectors $(x,x)$ and antisymmetric vectors $(y,-y)$,
+\[
+H_0\begin{pmatrix}x\\x\end{pmatrix} = \frac{1}{\eps}\begin{pmatrix}(D_\mu+P_\mu)x\\(D_\mu+P_\mu)x\end{pmatrix},
+\qquad
+H_0\begin{pmatrix}y\\-y\end{pmatrix} = \frac{1}{\eps}\begin{pmatrix}(D_\mu-P_\mu)y\\-(D_\mu-P_\mu)y\end{pmatrix}.
+\]
+By Part~(a), $D_\mu+P_\mu=D_\mu^{1/2}(I+S_\mu)D_\mu^{1/2}\succ 0$ on all of $\R^n$, while $D_\mu-P_\mu=D_\mu^{1/2}(I-S_\mu)D_\mu^{1/2}\succeq 0$ has exact one-dimensional kernel $\operatorname{span}(\bOne)$ and is strictly positive definite on $\bOne^\perp$. Hence $\ker(H_0)=\operatorname{span}\{(\bOne,-\bOne)\}=\cG^\perp$, and $H_0|_{\cG\times\cG}\succ 0$ is strictly positive definite! Notice also that $\langle\nabla\Phi_\eps^*(f,g),(\bOne,-\bOne)\rangle = e^{f/\eps\top}K_\eps e^{g/\eps} - e^{g/\eps\top}K_\eps e^{f/\eps} = 0$ identically, so $\nabla\Phi_\eps^*$ maps $\cG$ into the hyperplane $\{(a,b):\langle a-b,\bOne\rangle=0\}$, which contains $\Delta_n^+\times\Delta_n^+$. By the implicit function theorem, $(f(\alpha,\beta),g(\alpha,\beta))$ is $C^\infty$ in a neighborhood of $(\mu,\mu)$ in $\Delta_n^+\times\Delta_n^+$ (and similarly around every $(\alpha,\beta)\in\Delta_n^+\times\Delta_n^+$), with tangent derivative at $(\mu,\mu)$ given on $\bOne^\perp\times\bOne^\perp\subset\cG$ by $H_0^+$ (the inverse of $H_0|_{\cG\times\cG}$).
+
+By the envelope theorem, the gradient of $\Phi_\eps$ along any smooth curve $(\alpha(t),\beta(t))\in\Delta_n^+\times\Delta_n^+$ is $\frac{d}{dt}\Phi_\eps(\alpha(t),\beta(t)) = \langle f(\alpha(t),\beta(t)),\dot{\alpha}(t)\rangle + \langle g(\alpha(t),\beta(t)),\dot{\beta}(t)\rangle$. Differentiating once more at $t=0$ for linear curves $(\mu+t\delta\alpha,\mu+t\delta\beta)$ with $\delta\alpha,\delta\beta\in\bOne^\perp$ gives
+\[
+\left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu+t\delta\alpha,\mu+t\delta\beta)
+= \begin{pmatrix}\delta\alpha \\ \delta\beta\end{pmatrix}^\top H_0^+ \begin{pmatrix}\delta\alpha \\ \delta\beta\end{pmatrix}.
+\]
+Evaluating this quadratic form on the antisymmetric direction $(\eta,-\eta)$ and the symmetric directions $(\eta,\eta)$ and $(-\eta,-\eta)$ gives:
+\begin{align*}
+\left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu+t\eta,\mu-t\eta)
+&= 2\eps\,\eta^\top(D_\mu-P_\mu)^+\eta \;=\; 2\eps\,\tilde{\eta}^\top(I-S_\mu)^{-1}\tilde{\eta}, \\
+\left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu\pm t\eta,\mu\pm t\eta)
+&= 2\eps\,\eta^\top(D_\mu+P_\mu)^{-1}\eta \;=\; 2\eps\,\tilde{\eta}^\top(I+S_\mu)^{-1}\tilde{\eta}.
+\end{align*}
+Substituting into~\eqref{eq:S-phi-id}, where $\frac{1}{2}\Phi_\eps(\mu+t\eta,\mu+t\eta)+\frac{1}{2}\Phi_\eps(\mu-t\eta,\mu-t\eta)$ has second derivative $2\eps\,\tilde{\eta}^\top(I+S_\mu)^{-1}\tilde{\eta}$, yields
+\[
+\left.\frac{d^2}{dt^2}\right|_{t=0} S_\eps(\mu+t\eta,\mu-t\eta)
+= 2\eps\,\tilde{\eta}^\top\Bigl[(I-S_\mu)^{-1} - (I+S_\mu)^{-1}\Bigr]\tilde{\eta}
+= 4\eps\,\tilde{\eta}^\top \frac{S_\mu}{I-S_\mu^2}\,\tilde{\eta}. \qedhere
+\]
+\end{proof}
+
+\section{The Exact Schoenberg--Feydy Positivity Trichotomy and Flat Zero-Loci}
+\label{sec:trichotomy}
+
+Theorem~\ref{thm:hessian} unlocks the complete converse to Feydy et al.~\cite{FeydyEtAl2019} together with an exact algebraic characterization of the zero-locus on the singular boundary $\lambda_{\min}(K_\eps)=0$.
+
+\begin{theorem}[Exact Schoenberg--Feydy Positivity Trichotomy]
+\label{thm:trichotomy}
+Let $C=C^\top\in\R^{n\times n}$ ($n\ge 2$) be any symmetric cost matrix, fix $\eps>0$, and let $K_\eps=(e^{-C_{ij}/\eps})_{i,j=1}^n$. For each $\alpha\in\Delta_n$, let $u_\alpha\in\R_{\ge 0}^n$ be the unique symmetric Sinkhorn scaling from Lemma~\ref{lem:dual}. Then:
+\begin{enumerate}
+\item[(a)] \emph{Universal RKHS lower bound.} For all $\alpha,\beta\in\Delta_n$ (regardless of whether $K_\eps$ is positive semidefinite),
+\begin{equation}
+\label{eq:rkhs-lower}
+S_\eps(\alpha,\beta) \;\ge\; \frac{\eps}{2}\,(u_\alpha - u_\beta)^\top K_\eps (u_\alpha - u_\beta).
+\end{equation}
+\item[(b)] \emph{Strict positive definiteness.} $S_\eps(\alpha,\beta)>0$ for all distinct $\alpha\neq\beta\in\Delta_n$ if and only if $K_\eps\succ 0$.
+\item[(c)] \emph{Degenerate non-negativity and exact zero-locus.} $S_\eps(\alpha,\beta)\ge 0$ for all $\alpha,\beta\in\Delta_n$ while $S_\eps(\alpha,\beta)=0$ for some $\alpha\neq\beta$ if and only if $K_\eps\succeq 0$ and $\ker(K_\eps)\neq\{0\}$. Moreover, whenever $K_\eps\succeq 0$, the exact zero-locus of $S_\eps$ on $\Delta_n\times\Delta_n$ is
+\begin{equation}
+\label{eq:zero-locus}
+\bigl\{(\alpha,\beta)\in\Delta_n\times\Delta_n : S_\eps(\alpha,\beta)=0\bigr\}
+\;=\; \bigl\{(\alpha,\beta)\in\Delta_n\times\Delta_n : u_\alpha - u_\beta \in \ker(K_\eps)\bigr\}.
+\end{equation}
+In particular, for every $u\in\R_{>0}^n$ and every $w\in\ker(K_\eps)\setminus\{0\}$, letting $Z:=u^\top K_\eps u>0$, the entire open flat affine family
+\begin{equation}
+\label{eq:flat-family}
+\alpha_t := \frac{(u+tw)\odot(K_\eps u)}{Z}, \qquad \beta_t := \frac{(u-tw)\odot(K_\eps u)}{Z}
+\qquad (u\pm tw \in \R_{\ge 0}^n)
+\end{equation}
+consists of distinct probability distributions (for $t\neq 0$) satisfying $S_\eps(\alpha_t,\beta_t)=0$ identically.
+\item[(d)] \emph{Failure of non-negativity.} There exist $\alpha,\beta\in\Delta_n$ with $S_\eps(\alpha,\beta)<0$ if and only if $\lambda_{\min}(K_\eps)<0$. Furthermore, whenever $\lambda_{\min}(K_\eps)<0$, for \emph{every} strictly positive base measure $\mu\in\Delta_n^+$ there exists a tangent vector $\eta\in\bOne^\perp$ such that $\left.\frac{d^2}{dt^2}\right|_{t=0}S_\eps(\mu+t\eta,\mu-t\eta)<0$, so $S_\eps(\mu+t\eta,\mu-t\eta)<0$ for all sufficiently small $t>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} Fix any $\alpha,\beta\in\Delta_n$ with supports $I=\supp(\alpha)$ and $J=\supp(\beta)$. For any $R>0$, define $f_\alpha^{(R)},f_\beta^{(R)}\in\R^n$ by $(f_\alpha^{(R)})_i:=\eps\log(u_\alpha)_i$ for $i\in I$ and $-R$ for $i\notin I$, and $(f_\beta^{(R)})_j:=\eps\log(u_\beta)_j$ for $j\in J$ and $-R$ for $j\notin J$. Inserting the feasible pair $(f_\alpha^{(R)},f_\beta^{(R)})$ into~\eqref{eq:phi-def} gives
+\[
+\Phi_\eps(\alpha,\beta) \;\ge\; \langle f_\alpha^{(R)},\alpha\rangle + \langle f_\beta^{(R)},\beta\rangle - \eps\,\bigl\langle e^{f_\alpha^{(R)}/\eps},\,K_\eps e^{f_\beta^{(R)}/\eps}\bigr\rangle.
+\]
+Note that $\langle f_\alpha^{(R)},\alpha\rangle = \eps\sum_{i\in I}\alpha_i\log(u_\alpha)_i$ is independent of $R$, and similarly for $\beta$, while $e^{f_\alpha^{(R)}/\eps}\to u_\alpha$ and $e^{f_\beta^{(R)}/\eps}\to u_\beta$ as $R\to\infty$. Sending $R\to\infty$ and subtracting $\frac{1}{2}\Phi_\eps(\alpha,\alpha)+\frac{1}{2}\Phi_\eps(\beta,\beta)=\eps\sum_{i\in I}\alpha_i\log(u_\alpha)_i+\eps\sum_{j\in J}\beta_j\log(u_\beta)_j-\eps$ (from~\eqref{eq:sym-sinkhorn}) yields
+\[
+S_\eps(\alpha,\beta) \;\ge\; \eps\bigl(1 - u_\alpha^\top K_\eps u_\beta\bigr) \;=\; \frac{\eps}{2}\,(u_\alpha-u_\beta)^\top K_\eps (u_\alpha-u_\beta),
+\]
+where the final equality uses $u_\alpha^\top K_\eps u_\alpha = u_\beta^\top K_\eps u_\beta = 1$.
+
+\emph{Proof of sufficiency in (b) and (c).} Suppose $K_\eps\succeq 0$. Then~\eqref{eq:rkhs-lower} immediately gives $S_\eps(\alpha,\beta)\ge 0$ for all $\alpha,\beta\in\Delta_n$. If $K_\eps\succ 0$ and $\alpha\neq\beta$, then $u_\alpha\neq u_\beta$ (since $\alpha=u_\alpha\odot(K_\eps u_\alpha)$ determines $\alpha$ uniquely from $u_\alpha$), so~\eqref{eq:rkhs-lower} gives $S_\eps(\alpha,\beta)\ge \frac{\eps}{2}\lambda_{\min}(K_\eps)\|u_\alpha-u_\beta\|_2^2>0$.
+
+Now suppose $K_\eps\succeq 0$ and let $\alpha,\beta\in\Delta_n$. If $S_\eps(\alpha,\beta)=0$, then~\eqref{eq:rkhs-lower} gives $0\ge \frac{\eps}{2}(u_\alpha-u_\beta)^\top K_\eps(u_\alpha-u_\beta)\ge 0$, which forces $u_\alpha-u_\beta\in\ker(K_\eps)$ because $K_\eps\succeq 0$. Conversely, suppose $u_\alpha-u_\beta\in\ker(K_\eps)$, so that $K_\eps u_\alpha = K_\eps u_\beta$. Define the non-negative coupling $\pi^*:=\diag(u_\alpha)K_\eps\diag(u_\beta)\in\R_{\ge 0}^{n\times n}$. Its marginals are
+\[
+\pi^*\bOne = u_\alpha\odot(K_\eps u_\beta) = u_\alpha\odot(K_\eps u_\alpha) = \alpha,
+\qquad
+(\pi^*)^\top\bOne = u_\beta\odot(K_\eps u_\alpha) = u_\beta\odot(K_\eps u_\beta) = \beta,
+\]
+so $\pi^*\in\Pi(\alpha,\beta)$. On $\supp(\alpha)\times\supp(\beta)$, $\pi^*_{ij}=(u_\alpha)_i K_{\eps,ij}(u_\beta)_j = \exp((f_{\alpha,i}+f_{\beta,j}-C_{ij})/\eps)$ (where $f_{\alpha,i}:=\eps\log(u_\alpha)_i$, $f_{\beta,j}:=\eps\log(u_\beta)_j$), so evaluating the primal functional gives
+\[
+\langle C,\pi^*\rangle + \eps\sum_{i,j}\pi^*_{ij}(\log\pi^*_{ij}-1)
+= \sum_{i\in\supp(\alpha)} \alpha_i f_{\alpha,i} + \sum_{j\in\supp(\beta)} \beta_j f_{\beta,j} - \eps.
+\]
+Hence $\Phi_\eps(\alpha,\beta)\le \sum_{i\in\supp(\alpha)}\alpha_i f_{\alpha,i}+\sum_{j\in\supp(\beta)}\beta_j f_{\beta,j}-\eps = \frac{1}{2}\Phi_\eps(\alpha,\alpha)+\frac{1}{2}\Phi_\eps(\beta,\beta)$, so $S_\eps(\alpha,\beta)\le 0$. Combining with $S_\eps(\alpha,\beta)\ge 0$ proves $S_\eps(\alpha,\beta)=0$ and establishes~\eqref{eq:zero-locus}.
+
+For the explicit family~\eqref{eq:flat-family}: if $w\in\ker(K_\eps)\setminus\{0\}$ and $u\in\R_{>0}^n$, then $K_\eps(u\pm tw)=K_\eps u\in\R_{>0}^n$, so $u_{\alpha_t}:=(u+tw)/\sqrt{Z}\in\R_{\ge 0}^n$ satisfies $u_{\alpha_t}\odot(K_\eps u_{\alpha_t})=\alpha_t$ and $\sum_i(\alpha_t)_i = (u+tw)^\top K_\eps u / Z = u^\top K_\eps u / Z = 1$ (since $w^\top K_\eps u=0$). Likewise $u_{\beta_t}=(u-tw)/\sqrt{Z}$ is the symmetric scaling of $\beta_t$, and $u_{\alpha_t}-u_{\beta_t}=(2t/\sqrt{Z})w\in\ker(K_\eps)$. For $t\neq 0$, $\alpha_t-\beta_t=(2t/Z)(w\odot K_\eps u)\neq 0$ because $K_\eps u>0$ entrywise, so $\alpha_t\neq\beta_t$ while $S_\eps(\alpha_t,\beta_t)=0$.
+
+\emph{Proof of (d) (the converse via Sylvester's law of inertia).} If $\lambda_{\min}(K_\eps)\ge 0$, then $S_\eps\ge 0$ by~(a), proving the ``only if'' direction. Conversely, suppose $\lambda_{\min}(K_\eps)<0$, and let $\mu\in\Delta_n^+$ be \emph{any} strictly positive probability distribution (for instance $\mu=\frac{1}{n}\bOne$). Let $u_\mu\in\R_{>0}^n$ be its unique symmetric Sinkhorn scaling from Lemma~\ref{lem:dual}, and let $S_\mu:=D_\mu^{-1/2}\diag(u_\mu)\,K_\eps\,\diag(u_\mu)D_\mu^{-1/2}$ be the normalized symmetric Sinkhorn operator from Theorem~\ref{thm:hessian}. Because $M_\mu:=D_\mu^{-1/2}\diag(u_\mu)$ is a real invertible diagonal matrix, $S_\mu=M_\mu K_\eps M_\mu^\top$ is congruent to $K_\eps$. By Sylvester's law of inertia, $S_\mu$ and $K_\eps$ have the exact same number of negative eigenvalues; hence $S_\mu$ possesses at least one strictly negative eigenvalue $\lambda<0$. By Theorem~\ref{thm:hessian}(a), $\lambda\in(-1,0)$ and the symmetric matrix $S_\mu$ has principal eigenvalue $+1>0$ at $\sqrt{\mu}$; consequently, any unit eigenvector $v\in\R^n$ of $S_\mu$ with eigenvalue $\lambda<0$ is automatically orthogonal to $\sqrt{\mu}$. Define $\eta:=D_\mu^{1/2}v$. Then $\langle\eta,\bOne\rangle=\langle D_\mu^{1/2}v,\bOne\rangle=\langle v,\sqrt{\mu}\rangle=0$ (so $\eta\in\bOne^\perp$) and $\tilde{\eta}:=D_\mu^{-1/2}\eta=v$. Applying Theorem~\ref{thm:hessian}(b) yields
+\[
+\left.\frac{d^2}{dt^2}\right|_{t=0} S_\eps(\mu+t\eta,\mu-t\eta) \;=\; 4\eps\,\frac{\lambda}{1-\lambda^2} \;<\; 0.
+\]
+Since $S_\eps(\mu,\mu)=0$ and $t\mapsto S_\eps(\mu+t\eta,\mu-t\eta)$ is even and smooth near $t=0$, Taylor's theorem gives $S_\eps(\mu+t\eta,\mu-t\eta) = 2\eps\frac{\lambda}{1-\lambda^2}t^2 + O(t^4) < 0$ for all sufficiently small $t>0$. Since~(b), (c), and~(d) partition the sign of $\lambda_{\min}(K_\eps)$, this also establishes the necessity directions of~(b) and~(c).
+\end{proof}
+
+\section{Schoenberg Characterization, Graph Thresholds, and Continuum Collapse}
+\label{sec:phase}
+
+Combining Theorem~\ref{thm:trichotomy} with Schoenberg's classical theorem~\cite{Schoenberg1938} immediately yields the complete characterization of universal positivity across all $\eps>0$ and exact critical thresholds for canonical non-Euclidean spaces.
+
+\begin{definition}[Conditionally negative definite cost and critical regularization]
+A symmetric matrix $C=C^\top\in\R^{n\times n}$ is \emph{conditionally negative definite (CND)} if $v^\top C v\le 0$ for all $v\in\bOne^\perp$. For a symmetric cost $C$, define its \emph{critical Sinkhorn regularization} by
+\[
+\eps_c(C) \;:=\; \inf\bigl\{\eps>0 : \lambda_{\min}(K_\eps)<0\bigr\} \;=\; \inf\Bigl\{\eps>0 : \inf_{\alpha,\beta\in\Delta_n}S_\eps(\alpha,\beta)<0\Bigr\},
+\]
+with $\inf\emptyset:=+\infty$.
+\end{definition}
+
+\begin{theorem}[Schoenberg universal positivity and complete bipartite graph thresholds]
+\label{thm:schoenberg-graphs}
+\begin{enumerate}
+\item[(a)] \emph{Universal positivity equivalence.} For any symmetric $C=C^\top\in\R^{n\times n}$,
+\[
+S_\eps(\alpha,\beta)\ge 0 \quad \forall\,\eps>0,\;\forall\,\alpha,\beta\in\Delta_n
+\qquad\Longleftrightarrow\qquad
+C \text{ is conditionally negative definite.}
+\]
+\item[(b)] \emph{Principal submatrix monotonicity.} If $X'\subseteq X$ with restricted cost $C'=C|_{X'\times X'}$, then $\eps_c(C)\le \eps_c(C')$.
+\item[(c)] \emph{Exact complete bipartite graph threshold.} Let $G=K_{m,n}$ ($m,n\ge 2$) with shortest-path graph metric $d_G$. Then:
+\begin{itemize}
+\item For $K_{2,2}=C_4$, $d_G$ is CND and $\eps_c(K_{2,2})=+\infty$ ($S_\eps>0$ off-diagonal for all $\eps>0$).
+\item For every $(m,n)$ with $(m-1)(n-1)\ge 2$, $S_\eps$ is strictly positive definite for all $\eps\in(0,\eps_c)$, has a flat zero-locus containing the disjoint uniform bipartition measures $(\mu_A,\mu_B)$ at $\eps=\eps_c$, and satisfies $S_\eps(\mu_A,\mu_B)<0$ for all $\eps>\eps_c$, where
+\begin{equation}
+\label{eq:kmn-threshold}
+\eps_c(K_{m,n}) \;=\; \frac{2}{\log\bigl((m-1)(n-1)\bigr)}.
+\end{equation}
+\end{itemize}
+In particular, $\eps_c(K_{2,3})=2/\log 2=2.8853900818\dots$, and for any finite graph $G$ containing $K_{m,n}$ as an isometric subgraph, $\eps_c(G)\le 2/\log((m-1)(n-1))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} By Theorem~\ref{thm:trichotomy}, $S_\eps\ge 0$ on $\Delta_n\times\Delta_n$ for all $\eps>0$ if and only if $K_\eps=(e^{-C_{ij}/\eps})\succeq 0$ for all $\eps>0$. By Schoenberg's theorem~\cite{Schoenberg1938}, this holds if and only if $C$ is CND (for completeness: if $K_\eps\succeq 0$ for all $\eps>0$ and $v\in\bOne^\perp$, then $0\le \lim_{\eps\to\infty}\eps\, v^\top K_\eps v = -v^\top C v$; conversely, if $C$ is CND then $K_\eps$ is the entrywise exponential of a conditionally positive definite matrix, hence PSD by the Schur product theorem).
+
+\emph{Proof of (b).} If $\lambda_{\min}(K_\eps(C'))<0$, then by Cauchy interlacing $\lambda_{\min}(K_\eps(C))\le \lambda_{\min}(K_\eps(C'))<0$, so $\eps_c(C)\le \eps_c(C')$.
+
+\emph{Proof of (c).} On $K_{m,n}$ with bipartition $A\sqcup B$ ($|A|=m$, $|B|=n$), distances are $d(i,i)=0$, $d(i,j)=2$ within $A$ or within $B$ ($i\neq j$), and $d(i,j)=1$ across $A\times B$. Setting $v:=e^{-1/\eps}\in(0,1)$ and $u:=v^2=e^{-2/\eps}$, the Gibbs matrix has block structure
+\[
+K_\eps \;=\; \begin{pmatrix} (1-u)I_m + u J_{m,m} & v J_{m,n} \\ v J_{n,m} & (1-u)I_n + u J_{n,n} \end{pmatrix}.
+\]
+On the orthogonal complements $\bOne_A^\perp$ (dimension $m-1$) and $\bOne_B^\perp$ (dimension $n-1$), $K_\eps$ acts as the positive scalar $(1-u)>0$. On the invariant $2$-dimensional subspace $\operatorname{span}\{\bOne_A/\sqrt{m},\,\bOne_B/\sqrt{n}\}$, $K_\eps$ reduces to the $2\times 2$ matrix
+\[
+M_2(v) \;=\; \begin{pmatrix} 1+(m-1)v^2 & \sqrt{mn}\,v \\ \sqrt{mn}\,v & 1+(n-1)v^2 \end{pmatrix}.
+\]
+Its trace is strictly positive and its determinant factors identically as
+\[
+\det M_2(v) \;=\; \bigl(1+(m-1)v^2\bigr)\bigl(1+(n-1)v^2\bigr) - mn v^2
+\;=\; \bigl(1-v^2\bigr)\bigl(1 - (m-1)(n-1)v^2\bigr).
+\]
+Since $1-v^2>0$ for all $\eps>0$, we have $K_\eps\succ 0 \iff (m-1)(n-1)e^{-2/\eps}<1$, $K_\eps\succeq 0$ singular $\iff (m-1)(n-1)e^{-2/\eps}=1$, and $\lambda_{\min}(K_\eps)<0 \iff (m-1)(n-1)e^{-2/\eps}>1$. For $(m,n)=(2,2)$, $(m-1)(n-1)=1$, so $1-v^2>0$ for all $\eps>0$. For $(m-1)(n-1)\ge 2$, the unique sign change occurs at $\eps_c(K_{m,n})=2/\log((m-1)(n-1))$. Finally, for the uniform bipartition measures $\mu_A=\frac{1}{m}\bOne_A$ and $\mu_B=\frac{1}{n}\bOne_B$, symmetry gives exact closed forms $\OT_\eps(\mu_A,\mu_B)=1$, $\OT_\eps(\mu_A,\mu_A)=-\eps\log\frac{1+(m-1)u}{m}$, and $\OT_\eps(\mu_B,\mu_B)=-\eps\log\frac{1+(n-1)u}{n}$, whence
+\[
+S_\eps(\mu_A,\mu_B) \;=\; 1 + \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn}\right)
+\;=\; \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn u}\right).
+\]
+Since $(1+(m-1)u)(1+(n-1)u)-mnu = (1-u)(1-(m-1)(n-1)u)$, $S_\eps(\mu_A,\mu_B)$ has the exact sign of $1-(m-1)(n-1)u$, vanishing at $\eps=\eps_c$ and strictly negative for all $\eps>\eps_c$. Applying~(b) yields the isometric subgraph bound.
+\end{proof}
+
+We now analyze the super-quadratic Euclidean power cost $c_p(x,y)=|x-y|^p$ ($p>2$), which is widely used in numerical optimal transport despite failing Schoenberg's CND criterion.
+
+\begin{theorem}[Super-quadratic $|x-y|^p$ phase curve and continuum collapse]
+\label{thm:power-collapse}
+Fix $p>2$.
+\begin{enumerate}
+\item[(a)] \emph{Exact $3$-point threshold.} On the scaled $3$-point space $\{0,h,2h\}\subset\R$ ($h>0$) with cost $c_p(x,y)=|x-y|^p$, the Sinkhorn divergence satisfies $S_\eps>0$ off-diagonal for $\eps<\eps_c(p,h)$, $S_\eps\ge 0$ with singular zero-locus at $\eps=\eps_c(p,h)$, and $\inf S_\eps<0$ for $\eps>\eps_c(p,h)$, where
+\begin{equation}
+\label{eq:power-threshold}
+\eps_c(p,h) \;=\; \frac{h^p}{\beta_*(p)},
+\end{equation}
+and $\beta_*(p)>0$ is the unique positive root of $1 + e^{-2^p\beta} = 2e^{-2\beta}$.
+\item[(b)] \emph{Exact two-term near-quadratic and large-$p$ asymptotics.} Setting $\eps_c(p):=\eps_c(p,1)$,
+\begin{align}
+\eps_c(p) &\;=\; \frac{1}{(p-2)\log 2} + \frac{3}{2} + O(p-2) && (p\to 2^+), \label{eq:p-to-2}\\
+\eps_c(p) &\;=\; \frac{2}{\log 2} + \frac{2}{(\log 2)^2}\,2^{-2^{p-1}}\bigl(1+o(1)\bigr) && (p\to\infty). \label{eq:p-to-inf}
+\end{align}
+\item[(c)] \emph{Continuum collapse.} Let $X\subset\R^d$ be any compact set containing a non-degenerate line segment of length $L>0$, equipped with cost $\|x-y\|_2^p$ ($p>2$). Then for \emph{every} $\eps>0$ (no matter how small), there exist finitely supported probability measures $\alpha,\beta\in\cP(X)$ such that $S_\eps(\alpha,\beta)<0$—even though $\lim_{\eps\to 0^+}S_\eps(\alpha,\beta)=W_p^p(\alpha,\beta)\ge 0$ pointwise for every fixed pair $(\alpha,\beta)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of (a).} By homogeneity $c_p(hx,hy)=h^p c_p(x,y)$, $\eps_c(p,h)=h^p\eps_c(p,1)$, so take $h=1$. With $\beta:=1/\eps>0$ and $a:=2^p>4$, the $3\times 3$ Gibbs matrix is
+\[
+K_{1/\beta} \;=\; \begin{pmatrix} 1 & e^{-\beta} & e^{-a\beta} \\ e^{-\beta} & 1 & e^{-\beta} \\ e^{-a\beta} & e^{-\beta} & 1 \end{pmatrix}.
+\]
+Its eigenvalues are $1-e^{-a\beta}>0$ (eigenvector $(1,0,-1)^\top$) and the two eigenvalues of the $2\times 2$ block $\bigl(\begin{smallmatrix}1+e^{-a\beta} & \sqrt{2}e^{-\beta} \\ \sqrt{2}e^{-\beta} & 1\end{smallmatrix}\bigr)$, whose trace is positive and whose determinant is $g(\beta):=1+e^{-a\beta}-2e^{-2\beta}$. Observe that $e^{2\beta}g(\beta)=e^{2\beta}+e^{-(a-2)\beta}-2$ is strictly convex on $[0,\infty)$ (its second derivative is $4e^{2\beta}+(a-2)^2e^{-(a-2)\beta}>0$), vanishes at $\beta=0$, has derivative $2-(a-2)=4-a<0$ at $\beta=0$, and tends to $+\infty$ as $\beta\to\infty$. Therefore $g(\beta)$ has a unique positive root $\beta_*(p)>0$, with $g(\beta)<0$ on $(0,\beta_*(p))$ and $g(\beta)>0$ on $(\beta_*(p),\infty)$. Theorem~\ref{thm:trichotomy} yields~(a).
+
+\emph{Proof of (b).} For $p\to 2^+$, set $h:=(p-2)\log 2\to 0^+$ and $\delta:=a-4=4(e^h-1)=4h+2h^2+O(h^3)$. Since $g(0)=0$ and $g(\delta/4)=(a^2/2-4)(\delta/4)^2-\delta(\delta/4)+O(\delta^3)=O(\delta^3)$ while $g'(\beta)>0$ for $\beta\ge \delta/8$, the root satisfies $\beta_*=O(\delta)$. Expanding $g(\beta_*)=0$ to third order and dividing by $\beta_*>0$ gives
+\[
+\delta \;=\; \left(\frac{(4+\delta)^2}{2}-4\right)\beta_* - \left(\frac{(4+\delta)^3}{6}-\frac{8}{3}\right)\beta_*^2 + O(\beta_*^3)
+\;=\; (4+4\delta)\beta_* - 8\beta_*^2 + O(\delta^3).
+\]
+Iterating once from $\beta_*=\frac{\delta}{4}+O(\delta^2)$ yields $4\beta_* = \delta - 4\delta(\frac{\delta}{4}) + 8(\frac{\delta}{4})^2 + O(\delta^3) = \delta - \frac{1}{2}\delta^2 + O(\delta^3)$, hence
+\[
+\beta_* \;=\; \frac{\delta}{4} - \frac{\delta^2}{8} + O(\delta^3) \;=\; h + \frac{h^2}{2} - 2h^2 + O(h^3) \;=\; h\!\left(1 - \frac{3}{2}h + O(h^2)\right).
+\]
+Inverting gives $\eps_c(p)=1/\beta_* = h^{-1}(1+\frac{3}{2}h+O(h^2))=\frac{1}{(p-2)\log 2}+\frac{3}{2}+O(p-2)$.
+
+For $p\to\infty$, $a=2^p\to\infty$ and $2e^{-2\beta_*}=1+e^{-a\beta_*}\in(1,2)$ implies $\beta_*=\frac{\log 2}{2} - \frac{1}{2}\log(1+e^{-a\beta_*}) = \frac{\log 2}{2} - \frac{1}{2}e^{-a\beta_*}(1+o(1))$. Since $a(\beta_*-\frac{\log 2}{2})=O(a\,2^{-a/2})=o(1)$, we have $e^{-a\beta_*}=e^{-(a\log 2)/2}(1+o(1))=2^{-2^{p-1}}(1+o(1))$, and inverting $\beta_*$ gives~\eqref{eq:p-to-inf}.
+
+\emph{Proof of (c).} Given any $\eps>0$, choose $h\in(0,L/2]$ small enough that $\eps_c(p,h)=h^p/\beta_*(p)<\eps$, and embed three collinear points $\{x_0, x_0+hv, x_0+2hv\}\subset X$ ($\|v\|_2=1$) along the segment. By Part~(a) and Theorem~\ref{thm:trichotomy}(d), there exist probability measures $\alpha,\beta$ supported on these three points with $S_\eps(\alpha,\beta)<0$.
+\end{proof}
+
+\section{Additive Positivity Semigroups and FitzGerald--Horn Re-Entrant Islands}
+\label{sec:reentrant}
+
+In Theorem~\ref{thm:schoenberg-graphs}(c) and Theorem~\ref{thm:power-collapse}(a), the set of positive regularizations $\{\eps>0:S_\eps\ge 0\}$ was a single interval $(0,\eps_c]$. It is tempting to conjecture that decreasing $\eps$ always preserves positivity of $S_\eps$. We now show that this fails dramatically for $n\ge 4$: the inverse-regularization positivity set has a rich additive semigroup structure governed by Hadamard powers.
+
+\begin{theorem}[Additive positivity semigroup and FitzGerald--Horn threshold]
+\label{thm:semigroup}
+Let $C=C^\top\in\R^{n\times n}$ ($n\ge 2$) satisfy $C_{ii}=0<C_{ij}$ for all $i\neq j$, and define the inverse-regularization positivity set
+\[
+\cB_+(C) \;:=\; \bigl\{\beta>0 : S_{1/\beta}(\alpha,\beta')\ge 0 \;\forall\,\alpha,\beta'\in\Delta_n\bigr\}.
+\]
+Then:
+\begin{enumerate}
+\item[(a)] $\cB_+(C)=\{\beta>0:K_{1/\beta}\succeq 0\}$ is a closed \emph{additive subsemigroup} of $(0,\infty)$: if $\beta_1,\beta_2\in\cB_+(C)$, then $\beta_1+\beta_2\in\cB_+(C)$.
+\item[(b)] There exists a finite threshold $\beta_{\crit}(C)\ge 0$ such that $[\beta_{\crit}(C),\infty)\subseteq\cB_+(C)$. Moreover, if $\beta_0\in\cB_+(C)$, then by FitzGerald--Horn's theorem~\cite{FitzGeraldHorn1977}, every $\beta\ge (n-2)\beta_0$ lies in $\cB_+(C)$ (equivalently, $S_{\eps_0}\ge 0 \implies S_\eps\ge 0$ for all $\eps\le \eps_0/(n-2)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:trichotomy}, $\cB_+(C)=\{\beta>0:K_{1/\beta}\succeq 0\}$, which is closed in $(0,\infty)$ by continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta})$. Since $K_{1/(\beta_1+\beta_2)} = K_{1/\beta_1}\circ K_{1/\beta_2}$ (entrywise Hadamard product), the Schur product theorem immediately gives $\beta_1,\beta_2\in\cB_+(C)\implies\beta_1+\beta_2\in\cB_+(C)$. Because $C_{ii}=0$ and $c_{\min}:=\min_{i\neq j}C_{ij}>0$, Gershgorin's disk theorem gives $\lambda_{\min}(K_{1/\beta})\ge 1-(n-1)e^{-\beta c_{\min}}>0$ for all $\beta>\frac{\log(n-1)}{c_{\min}}$, proving finiteness of $\beta_{\crit}(C)$. Finally, if $\beta_0\in\cB_+(C)$, then $A:=K_{1/\beta_0}$ is an entrywise-positive $n\times n$ PSD matrix, so for any $\beta\ge(n-2)\beta_0$, the Hadamard power $K_{1/\beta}=A^{\circ(\beta/\beta_0)}$ is PSD by FitzGerald--Horn's critical exponent theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} (which proves $A^{\circ\gamma}\succeq 0$ for all $\gamma\ge n-2$).
+\end{proof}
+
+\begin{theorem}[Existence of open re-entrant positivity islands for all $n\ge 4$]
+\label{thm:reentrant}
+For every $n\ge 4$, there exists a symmetric non-negative zero-diagonal cost matrix $C=C^\top\in\R_{\ge 0}^{n\times n}$ ($C_{ii}=0<C_{ij}$ for $i\neq j$) whose Sinkhorn positivity set $\{\eps>0:S_\eps>0\text{ on off-diagonal}\}$ is \emph{disconnected}: there exist $0<\eps_3<\eps_2<\eps_1$ such that
+\begin{itemize}
+\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ for all $\eps>\eps_1$ (high-$\eps$ indefinite phase),
+\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(\eps_2,\eps_1)$ (open re-entrant positivity island),
+\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ for all $\eps\in(\eps_3,\eps_2)$ (intermediate re-entrant negative gap),
+\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(0,\eps_3)$ (low-$\eps$ positive-definite phase).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+First take $n=4$ and let $\theta=(0,\,0.35,\,0.75,\,1.30)\in\R^4$. Since $|\theta_i-\theta_j|\le 1.30<\pi/2$, the $4\times 4$ cosine Gram matrix $A_0:=(\cos(\theta_i-\theta_j))_{i,j=1}^4$ has strictly positive entries (with minimum entry $\cos(1.30)\approx 0.2675>0$), unit diagonal, and rank $2$, since $A_0=UU^\top$ where $U_i=(\cos\theta_i,\sin\theta_i)\in\R^2$; in particular, $A_0\succeq 0$ with $\lambda_{\min}(A_0)=0$. Direct evaluation of the $4\times 4$ Hadamard powers $A_0^{\circ 3/2}$ and $A_0^{\circ 1/2}$ shows that both are indefinite, with $\lambda_{\min}(A_0^{\circ 3/2})=-1.22233\times 10^{-3}<0$ and $\lambda_{\min}(A_0^{\circ 1/2})=-3.55290\times 10^{-2}<0$ (for explicit elementary certificates independent of eigensolvers, the rational vectors $v_{3/2}:=\frac{1}{100}(-32,73,-58,18)^\top$ and $v_{1/2}:=\frac{1}{20}(-11,7,11,-10)^\top$ satisfy $v_{3/2}^\top A_0^{\circ 3/2}v_{3/2}/\|v_{3/2}\|^2 = -1.1773\times 10^{-3}<0$ and $v_{1/2}^\top A_0^{\circ 1/2}v_{1/2}/\|v_{1/2}\|^2 = -3.4751\times 10^{-2}<0$).
+
+Now fix any $\delta\in(0,1)$ and define the perturbed matrix $A_\delta:=(1-\delta)A_0 + \delta I_4$, whose entries lie in $(0,1]$ with unit diagonal, and set $C_\delta:=-\log A_\delta\in\R_{\ge 0}^{4\times 4}$ (entrywise). Because $I_4$ is supported solely on the diagonal and $A_0$ has unit diagonal, the Hadamard power of $A_\delta$ satisfies the \emph{exact algebraic identity}
+\begin{equation}
+\label{eq:hadamard-shift-id}
+K_{1/\beta}(C_\delta) \;=\; A_\delta^{\circ\beta} \;=\; (1-\delta)^\beta\,A_0^{\circ\beta} + \bigl(1-(1-\delta)^\beta\bigr)I_4
+\qquad \forall\,\beta>0.
+\end{equation}
+Consequently, the minimum eigenvalue shifts linearly:
+\begin{equation}
+\label{eq:min-eig-shift}
+\lambda_{\min}\!\bigl(K_{1/\beta}(C_\delta)\bigr) \;=\; (1-\delta)^\beta\,\lambda_{\min}\!\bigl(A_0^{\circ\beta}\bigr) + \bigl(1-(1-\delta)^\beta\bigr).
+\end{equation}
+Choose $\delta:=2\times 10^{-4}$ (any $0<\delta<8\times 10^{-4}$ suffices). Evaluating~\eqref{eq:min-eig-shift} at four inverse temperatures gives:
+\begin{enumerate}
+\item At $\beta=1/2$: $1-(1-\delta)^{1/2}\approx 1.0\times 10^{-4} < 3.55\times 10^{-2}(1-\delta)^{1/2}$, so $\lambda_{\min}(K_2(C_\delta))<-0.035<0$.
+\item At $\beta=1$: $\lambda_{\min}(A_0)=0$, so $\lambda_{\min}(K_1(C_\delta))=\delta=+2\times 10^{-4}>0$.
+\item At $\beta=3/2$: $1-(1-\delta)^{3/2}\approx 3.0\times 10^{-4} < 1.222\times 10^{-3}(1-\delta)^{3/2}$, so $\lambda_{\min}(K_{2/3}(C_\delta))=-9.22\times 10^{-4}<0$.
+\item For all $\beta\ge 2$: since $A_0\succeq 0$ is $4\times 4$ entrywise positive, FitzGerald--Horn's theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} guarantees $\lambda_{\min}(A_0^{\circ\beta})\ge 0$, whence $\lambda_{\min}(K_{1/\beta}(C_\delta))\ge 1-(1-\delta)^\beta>0$ for every $\beta\ge 2$.
+\end{enumerate}
+By continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta}(C_\delta))$ and the intermediate value theorem, there exist transition points $\beta_1\in(1/2,1)$, $\beta_2\in(1,3/2)$, and $\beta_3\in(3/2,2]$ (numerically $\beta_1\approx 0.998259$, $\beta_2\approx 1.060219$, $\beta_3\approx 1.927538$) such that $\lambda_{\min}(K_{1/\beta}(C_\delta))>0$ on $(\beta_1,\beta_2)\cup(\beta_3,\infty)$ and $\lambda_{\min}(K_{1/\beta}(C_\delta))<0$ on $(0,\beta_1)\cup(\beta_2,\beta_3)$ (moreover, for $\beta\in(0,\beta_1)$ we have $\lambda_{\min}(K_{1/\beta})<0$ at all $\beta<\beta_1$ sufficiently near $0$ since $C_\delta$ is not CND; setting $\eps_k:=1/\beta_k$ gives the four phases stated). By Theorem~\ref{thm:trichotomy}, the Sinkhorn positivity set is disconnected as claimed.
+
+For $n>4$, extend $C_\delta$ to an $n\times n$ symmetric cost $C_\delta^{(n)}$ by setting $C_{\delta,ii}^{(n)}=0$ and $C_{\delta,ij}^{(n)}=M$ whenever $\max(i,j)>4$. As $M\to\infty$, $K_{1/\beta}(C_\delta^{(n)})\to K_{1/\beta}(C_\delta)\oplus I_{n-4}$ uniformly on compact $\beta$-intervals, preserving the strict signs at $\beta\in\{1/2,1,3/2\}$ while maintaining $\lambda_{\min}\ge 1-(1-\delta)^\beta/2>0$ for all $\beta\ge 2$ once $M$ is chosen sufficiently large (by Gershgorin's theorem on the off-diagonal coupling blocks).
+\end{proof}
+
+\begin{remark}[True metric spaces and re-entrancy]
+Note that the cosine-log cost $C_\delta$ in Theorem~\ref{thm:reentrant} satisfies $C_{ij}=C_{ji}>0$ ($i\neq j$) and $C_{ii}=0$, but violates the triangle inequality because $-\log\cos x\approx x^2/2$ is locally quadratic near $x=0$. Whether a \emph{true finite metric space} (satisfying the triangle inequality) can also exhibit a disconnected Sinkhorn positivity set $\cB_+(d)$ remains an intriguing open question in metric geometry.
+\end{remark}
+
+\section{High-Precision Numerical Verification}
+\label{sec:numerics}
+
+Every theorem and formula above has been independently verified via our reproducible suite (\texttt{scripts/verify\_sinkhorn.py}, \texttt{tests/test\_sinkhorn.py}) combining $50$-digit \texttt{mpmath} root-finding with log-domain Sinkhorn iterations converged to dual tolerance $10^{-14}$.
+
+Across $30$ random $5\times 5$ symmetric cost matrices and random strictly positive base measures $\mu\in\Delta_5^+$, the analytical diagonal Hessian~\eqref{eq:exact-hessian} matches centered finite differences of $S_\eps(\mu+t\eta,\mu-t\eta)$ ($t=10^{-4}$) to maximum relative error $3.75\times 10^{-8}$. On $K_{2,3}$ at $\eps_c=2/\log 2=2.8853900818\dots$, both the interior affine zero-locus witness~\eqref{eq:flat-family} and the disjoint-support boundary witness $(\mu_A,\mu_B)$ yield $|S_{\eps_c}|<2.3\times 10^{-16}$, while at $\eps=1.02\,\eps_c$ our negative-Hessian construction yields $S_\eps=-3.1382434\times 10^{-9}$, matching the analytical prediction $2\eps\frac{\lambda_{\min}(S_\mu)}{1-\lambda_{\min}(S_\mu)^2}t^2=-3.1382438\times 10^{-9}$ to $7$ digits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_trichotomy_k23.pdf}
+\caption{(a)~Exact Sinkhorn divergence $S_\eps(\mu_A,\mu_B)$ on complete bipartite graph metrics $K_{m,n}$, crossing zero at the exact threshold $\eps_c(K_{m,n})=2/\log((m-1)(n-1))$ (Theorem~\ref{thm:schoenberg-graphs}(c)); $K_{2,2}=C_4$ is CND and remains positive for all $\eps>0$. (b)~Simultaneous zero crossing on $K_{2,3}$ of $\lambda_{\min}(K_\eps)$, $\lambda_{\min}(S_\mu)$, and the normalized diagonal curvature $\lambda_{\min}(S_\mu)/(1-\lambda_{\min}(S_\mu)^2)$ at $\eps_c=2/\log 2$.}
+\label{fig:trichotomy}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_power_reentrant.pdf}
+\caption{(a)~Exact critical regularization curve $\eps_c(p)$ for $|x-y|^p$ ($p>2$) on $\{0,1,2\}$ together with the two exact asymptotics $\frac{1}{(p-2)\log 2}+\frac{3}{2}$ ($p\to 2^+$) and $2/\log 2$ ($p\to\infty$) from Theorem~\ref{thm:power-collapse}. (b)~FitzGerald--Horn re-entrant positivity island on $n=4$ ($C_\delta=-\log((1-\delta)A_0+\delta I_4)$, $\delta=2\times 10^{-4}$; Theorem~\ref{thm:reentrant}): $S_{1/\beta}$ is strictly positive definite on the island $\beta\in(0.9983,1.0602)$, becomes indefinite on the re-entrant negative gap $\beta\in(1.0602,1.9275)$, and returns to strict positive definiteness for $\beta>1.9275$.}
+\label{fig:power-reentrant}
+\end{figure}
+
+Figure~\ref{fig:trichotomy} and Table~\ref{tab:bipartite} verify the complete bipartite threshold~\eqref{eq:kmn-threshold}. Figure~\ref{fig:power-reentrant}(a) and Tables~\ref{tab:power}--\ref{tab:continuum} confirm the exact super-quadratic phase curve~\eqref{eq:p-to-2}--\eqref{eq:p-to-inf} and continuum collapse on uniform $N$-point discretizations of $[0,1]$ at $p=3$. Finally, Figure~\ref{fig:power-reentrant}(b) and Table~\ref{tab:reentrant} confirm all four phases of the FitzGerald--Horn re-entrant island via both $\lambda_{\min}(K_{1/\beta})$ and direct log-domain Sinkhorn evaluations.
+
+\begin{table}[t]
+\centering
+\caption{Exact critical regularization thresholds $\eps_c(K_{m,n})=2/\log((m-1)(n-1))$, minimum Gibbs eigenvalue at $\eps_c$, and negative Sinkhorn divergence $S_\eps(\mu_A,\mu_B)$ at $\eps=1.5\,\eps_c$ and $\eps\to\infty$.}
+\label{tab:bipartite}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Graph & $(m-1)(n-1)$ & $\eps_c(K_{m,n})$ & $\lambda_{\min}(K_{\eps_c})$ & $S_{1.5\eps_c}(\mu_A,\mu_B)$ & $S_\infty(\mu_A,\mu_B)$ \\
+\midrule
+$K_{2,3}$ & 2  & 2.8853900818 & $-3.6\times 10^{-17}$ & $-0.05577965$ & $-1/6 \approx -0.16666667$ \\
+$K_{2,4}$ & 3  & 1.8204784533 & $+7.6\times 10^{-17}$ & $-0.08405854$ & $-1/4 = -0.25000000$ \\
+$K_{2,5}$ & 4  & 1.4426950409 & $+3.6\times 10^{-16}$ & $-0.10118527$ & $-3/10 = -0.30000000$ \\
+$K_{3,3}$ & 4  & 1.4426950409 & $-4.2\times 10^{-17}$ & $-0.11303519$ & $-1/3 \approx -0.33333333$ \\
+$K_{3,4}$ & 6  & 1.1162212531 & $+9.7\times 10^{-17}$ & $-0.14272597$ & $-5/12 \approx -0.41666667$ \\
+$K_{4,4}$ & 9  & 0.9102392266 & $+3.3\times 10^{-16}$ & $-0.17363363$ & $-1/2 = -0.50000000$ \\
+$K_{5,5}$ & 16 & 0.7213475204 & $+2.8\times 10^{-16}$ & $-0.21281830$ & $-3/5 = -0.60000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact $50$-digit values of $\eps_c(p)$ on $\{0,1,2\}$ for $|x-y|^p$ ($p>2$) compared with the near-quadratic expansion $\frac{1}{(p-2)\log 2}+\frac{3}{2}$ and the large-$p$ limit $2/\log 2$.}
+\label{tab:power}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$p$ & $\eps_c(p)$ & $\frac{1}{(p-2)\log 2}+\frac{3}{2}$ & Difference & $\eps_c(p)/(2/\log 2)$ \\
+\midrule
+2.001 & 1444.19532978 & 1444.19504089 & $+2.89\times 10^{-4}$ & 500.519961 \\
+2.010 &  145.77240017 &  145.76950409 & $+2.90\times 10^{-3}$ &  50.520864 \\
+2.050 &   30.36853657 &   30.35390082 & $+1.46\times 10^{-2}$ &  10.524933 \\
+2.100 &   15.95659330 &   15.92695041 & $+2.96\times 10^{-2}$ &   5.530134 \\
+2.500 &    4.54566819 &    4.38539008 & $+1.60\times 10^{-1}$ &   1.575409 \\
+3.000 &    3.28203586 &    2.94269504 & $+3.39\times 10^{-1}$ &   1.137467 \\
+4.000 &    2.90224716 &    2.22134752 & $+6.81\times 10^{-1}$ &   1.005842 \\
+6.000 &    2.88539008 &    1.86067376 & $+1.02\times 10^{0}$  &   1.000000 \\
+10.000&    2.88539008 &    1.68033688 & $+1.21\times 10^{0}$  &   1.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Continuum collapse on uniform $N$-point grids of $[0,1]$ (spacing $h=(N-1)^{-1}$) for $c_3(x,y)=|x-y|^3$, compared against the $3$-point upper bound $h^3\eps_c(3)$ from Theorem~\ref{thm:power-collapse}(a),(c).}
+\label{tab:continuum}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$N$ & $h=(N-1)^{-1}$ & $\eps_c(\text{grid})$ & $h^3\eps_c(3)$ & $\eps_c(\text{grid})/(h^3\eps_c(3))$ \\
+\midrule
+3  & 0.500000 & $4.10254482\times 10^{-1}$ & $4.10254482\times 10^{-1}$ & 1.000000 \\
+5  & 0.250000 & $2.93117849\times 10^{-2}$ & $5.12818103\times 10^{-2}$ & 0.571582 \\
+9  & 0.125000 & $3.08787799\times 10^{-3}$ & $6.41022629\times 10^{-3}$ & 0.481711 \\
+17 & 0.062500 & $3.64968434\times 10^{-4}$ & $8.01278286\times 10^{-4}$ & 0.455483 \\
+33 & 0.031250 & $4.48524068\times 10^{-5}$ & $1.00159786\times 10^{-4}$ & 0.447809 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Direct Sinkhorn verification across all four phases of the $n=4$ FitzGerald--Horn cost $C_\delta$ ($\delta=2\times 10^{-4}$, Theorem~\ref{thm:reentrant}), with phase boundaries $\beta_1=0.998259$, $\beta_2=1.060219$, and $\beta_3=1.927538$.}
+\label{tab:reentrant}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Regime & $\beta=1/\eps$ & $\eps$ & $\lambda_{\min}(K_{1/\beta})$ & Direct $S_\eps$ witness \\
+\midrule
+High-$\eps$ indefinite   & 0.90 & 1.111111 & $-1.060626\times 10^{-2}$ & $-7.496953\times 10^{-7}$ \\
+Re-entrant island ($>0$) & 1.00 & 1.000000 & $+2.000000\times 10^{-4}$ & $+3.034986\times 10^{-3}$ \\
+Re-entrant negative gap  & 1.50 & 0.666667 & $-9.219788\times 10^{-4}$ & $-3.877906\times 10^{-8}$ \\
+Low-$\eps$ positive ($>0$)& 2.20 & 0.454545 & $+1.915514\times 10^{-3}$ & $+4.700081\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{Cuturi2013}
+M.~Cuturi,
+\emph{Sinkhorn distances: Lightspeed computation of optimal transport},
+Adv.\ Neural Inf.\ Process.\ Syst.\ \textbf{26} (2013), 2292--2300.
+
+\bibitem{FeydyEtAl2019}
+J.~Feydy, T.~S\'ejourn\'e, F.-X.~Vialard, S.-I.~Amari, A.~Trouv\'e, and G.~Peyr\'e,
+\emph{Interpolating between optimal transport and MMD using Sinkhorn divergences},
+Proc.\ 22nd Int.\ Conf.\ Artif.\ Intell.\ Stat.\ (AISTATS), PMLR \textbf{89} (2019), 2681--2690.
+
+\bibitem{FitzGeraldHorn1977}
+C.~H.~FitzGerald and R.~A.~Horn,
+\emph{On fractional Hadamard powers of positive definite matrices},
+J.\ Math.\ Anal.\ Appl.\ \textbf{61} (1977), 633--642.
+
+\bibitem{GenevayPeyreCuturi2018}
+A.~Genevay, G.~Peyr\'e, and M.~Cuturi,
+\emph{Learning generative models with Sinkhorn divergences},
+Proc.\ 21st Int.\ Conf.\ Artif.\ Intell.\ Stat.\ (AISTATS), PMLR \textbf{84} (2018), 1608--1617.
+
+\bibitem{LavenantEtAl2024}
+H.~Lavenant, J.~Luckhardt, G.~Mordant, B.~Schmitzer, and L.~Tamanini,
+\emph{The Riemannian geometry of Sinkhorn divergences},
+arXiv:2405.04987 (2024).
+
+\bibitem{PeyreCuturi2019}
+G.~Peyr\'e and M.~Cuturi,
+\emph{Computational optimal transport: With applications to data science},
+Found.\ Trends Mach.\ Learn.\ \textbf{11} (2019), 355--607.
+
+\bibitem{Schoenberg1938}
+I.~J.~Schoenberg,
+\emph{Metric spaces and positive definite functions},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{44} (1938), 522--536.
+
+\bibitem{Sinkhorn1964}
+R.~Sinkhorn,
+\emph{A relationship between arbitrary positive matrices and doubly stochastic matrices},
+Ann.\ Math.\ Statist.\ \textbf{35} (1964), 876--879.
+
+\end{thebibliography}
+
+\end{document}
