@@ -48,7 +48,7 @@ The Exact Schoenberg--Feydy Positivity Trichotomy, Flat Zero-Loci, and Critical 
 \author{Lluis Eriksson}
 \address{Independent Researcher, AIRR Science}
 \email{editor@airr.science}
-\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, 50-digit tables, figures, and verification suite archived at \url{https://github.com/lluiseriksson/sinkhorn-positivity-trichotomy} (release tag \texttt{v1.0.0}).}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-7494-9040}{0009-0006-7494-9040}. Code, 50-digit tables, figures, and verification suite archived at \url{https://github.com/lluiseriksson/sinkhorn-positivity-trichotomy} (release tag \texttt{v1.0.1}).}
 
 \subjclass[2020]{Primary 49Q22, 46E22; Secondary 15B48, 05C12, 90C25}
 \keywords{Sinkhorn divergence, entropic optimal transport, Schoenberg's theorem, conditionally negative definite cost, Gibbs kernel, Hadamard powers, re-entrant phase transition}
@@ -212,17 +212,17 @@ By the envelope theorem, the gradient of $\Phi_\eps$ along any smooth curve $(\a
 \left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu+t\delta\alpha,\mu+t\delta\beta)
 = \begin{pmatrix}\delta\alpha \\ \delta\beta\end{pmatrix}^\top H_0^+ \begin{pmatrix}\delta\alpha \\ \delta\beta\end{pmatrix}.
 \]
-Evaluating this quadratic form on the antisymmetric direction $(\eta,-\eta)$ and the symmetric directions $(\eta,\eta)$ and $(-\eta,-\eta)$ gives:
+Evaluating this quadratic form on the antisymmetric direction $(\eta,-\eta)$ and the symmetric directions $(\eta,\eta)$ and $(-\eta,-\eta)$ (letting $(I-S_\mu)|_{\sqrt{\mu}^\perp}^{-1}$ denote the inverse of $I-S_\mu$ on its invariant subspace $\sqrt{\mu}^\perp$, which contains $\tilde{\eta}$) gives:
 \begin{align*}
 \left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu+t\eta,\mu-t\eta)
-&= 2\eps\,\eta^\top(D_\mu-P_\mu)^+\eta \;=\; 2\eps\,\tilde{\eta}^\top(I-S_\mu)^{-1}\tilde{\eta}, \\
+&= 2\eps\,\eta^\top(D_\mu-P_\mu)^+\eta \;=\; 2\eps\,\tilde{\eta}^\top(I-S_\mu)|_{\sqrt{\mu}^\perp}^{-1}\tilde{\eta}, \\
 \left.\frac{d^2}{dt^2}\right|_{t=0}\Phi_\eps(\mu\pm t\eta,\mu\pm t\eta)
 &= 2\eps\,\eta^\top(D_\mu+P_\mu)^{-1}\eta \;=\; 2\eps\,\tilde{\eta}^\top(I+S_\mu)^{-1}\tilde{\eta}.
 \end{align*}
 Substituting into~\eqref{eq:S-phi-id}, where $\frac{1}{2}\Phi_\eps(\mu+t\eta,\mu+t\eta)+\frac{1}{2}\Phi_\eps(\mu-t\eta,\mu-t\eta)$ has second derivative $2\eps\,\tilde{\eta}^\top(I+S_\mu)^{-1}\tilde{\eta}$, yields
 \[
 \left.\frac{d^2}{dt^2}\right|_{t=0} S_\eps(\mu+t\eta,\mu-t\eta)
-= 2\eps\,\tilde{\eta}^\top\Bigl[(I-S_\mu)^{-1} - (I+S_\mu)^{-1}\Bigr]\tilde{\eta}
+= 2\eps\,\tilde{\eta}^\top\Bigl[(I-S_\mu)|_{\sqrt{\mu}^\perp}^{-1} - (I+S_\mu)^{-1}\Bigr]\tilde{\eta}
 = 4\eps\,\tilde{\eta}^\top \frac{S_\mu}{I-S_\mu^2}\,\tilde{\eta}. \qedhere
 \]
 \end{proof}
@@ -248,13 +248,13 @@ S_\eps(\alpha,\beta) \;\ge\; \frac{\eps}{2}\,(u_\alpha - u_\beta)^\top K_\eps (u
 \bigl\{(\alpha,\beta)\in\Delta_n\times\Delta_n : S_\eps(\alpha,\beta)=0\bigr\}
 \;=\; \bigl\{(\alpha,\beta)\in\Delta_n\times\Delta_n : u_\alpha - u_\beta \in \ker(K_\eps)\bigr\}.
 \end{equation}
-In particular, for every $u\in\R_{>0}^n$ and every $w\in\ker(K_\eps)\setminus\{0\}$, letting $Z:=u^\top K_\eps u>0$, the entire open flat affine family
+In particular, for every $u\in\R_{>0}^n$ and every $w\in\ker(K_\eps)\setminus\{0\}$, letting $Z:=u^\top K_\eps u>0$, the flat affine family
 \begin{equation}
 \label{eq:flat-family}
 \alpha_t := \frac{(u+tw)\odot(K_\eps u)}{Z}, \qquad \beta_t := \frac{(u-tw)\odot(K_\eps u)}{Z}
-\qquad (u\pm tw \in \R_{\ge 0}^n)
+\qquad (u\pm tw \in \R_{>0}^n, \text{ extending to } \R_{\ge 0}^n)
 \end{equation}
-consists of distinct probability distributions (for $t\neq 0$) satisfying $S_\eps(\alpha_t,\beta_t)=0$ identically.
+consists of distinct probability distributions (for $t\neq 0$) satisfying $S_\eps(\alpha_t,\beta_t)=0$ identically (open in $\Delta_n^+\times\Delta_n^+$ for $u\pm tw\in\R_{>0}^n$ and extending continuously to the closed boundary endpoints $u\pm tw\in\R_{\ge 0}^n$).
 \item[(d)] \emph{Failure of non-negativity.} There exist $\alpha,\beta\in\Delta_n$ with $S_\eps(\alpha,\beta)<0$ if and only if $\lambda_{\min}(K_\eps)<0$. Furthermore, whenever $\lambda_{\min}(K_\eps)<0$, for \emph{every} strictly positive base measure $\mu\in\Delta_n^+$ there exists a tangent vector $\eta\in\bOne^\perp$ such that $\left.\frac{d^2}{dt^2}\right|_{t=0}S_\eps(\mu+t\eta,\mu-t\eta)<0$, so $S_\eps(\mu+t\eta,\mu-t\eta)<0$ for all sufficiently small $t>0$.
 \end{enumerate}
 \end{theorem}
@@ -312,8 +312,8 @@ with $\inf\emptyset:=+\infty$.
 \begin{enumerate}
 \item[(a)] \emph{Universal positivity equivalence.} For any symmetric $C=C^\top\in\R^{n\times n}$,
 \[
-S_\eps(\alpha,\beta)\ge 0 \quad \forall\,\eps>0,\;\forall\,\alpha,\beta\in\Delta_n
-\qquad\Longleftrightarrow\qquad
+S_\eps(\alpha,\beta)\ge 0 \;\; \forall\,\eps>0,\;\forall\,\alpha,\beta\in\Delta_n
+\quad\Longleftrightarrow\quad
 C \text{ is conditionally negative definite.}
 \]
 \item[(b)] \emph{Principal submatrix monotonicity.} If $X'\subseteq X$ with restricted cost $C'=C|_{X'\times X'}$, then $\eps_c(C)\le \eps_c(C')$.
@@ -349,10 +349,11 @@ Its trace is strictly positive and its determinant factors identically as
 \;=\; \bigl(1-v^2\bigr)\bigl(1 - (m-1)(n-1)v^2\bigr).
 \]
 Since $1-v^2>0$ for all $\eps>0$, we have $K_\eps\succ 0 \iff (m-1)(n-1)e^{-2/\eps}<1$, $K_\eps\succeq 0$ singular $\iff (m-1)(n-1)e^{-2/\eps}=1$, and $\lambda_{\min}(K_\eps)<0 \iff (m-1)(n-1)e^{-2/\eps}>1$. For $(m,n)=(2,2)$, $(m-1)(n-1)=1$, so $1-v^2>0$ for all $\eps>0$. For $(m-1)(n-1)\ge 2$, the unique sign change occurs at $\eps_c(K_{m,n})=2/\log((m-1)(n-1))$. Finally, for the uniform bipartition measures $\mu_A=\frac{1}{m}\bOne_A$ and $\mu_B=\frac{1}{n}\bOne_B$, symmetry gives exact closed forms $\OT_\eps(\mu_A,\mu_B)=1$, $\OT_\eps(\mu_A,\mu_A)=-\eps\log\frac{1+(m-1)u}{m}$, and $\OT_\eps(\mu_B,\mu_B)=-\eps\log\frac{1+(n-1)u}{n}$, whence
-\[
-S_\eps(\mu_A,\mu_B) \;=\; 1 + \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn}\right)
-\;=\; \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn u}\right).
-\]
+\begin{align*}
+S_\eps(\mu_A,\mu_B)
+&= 1 + \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn}\right) \\
+&= \frac{\eps}{2}\log\!\left(\frac{(1+(m-1)u)(1+(n-1)u)}{mn u}\right).
+\end{align*}
 Since $(1+(m-1)u)(1+(n-1)u)-mnu = (1-u)(1-(m-1)(n-1)u)$, $S_\eps(\mu_A,\mu_B)$ has the exact sign of $1-(m-1)(n-1)u$, vanishing at $\eps=\eps_c$ and strictly negative for all $\eps>\eps_c$. Applying~(b) yields the isometric subgraph bound.
 \end{proof}
 
@@ -384,7 +385,11 @@ K_{1/\beta} \;=\; \begin{pmatrix} 1 & e^{-\beta} & e^{-a\beta} \\ e^{-\beta} & 1
 \]
 Its eigenvalues are $1-e^{-a\beta}>0$ (eigenvector $(1,0,-1)^\top$) and the two eigenvalues of the $2\times 2$ block $\bigl(\begin{smallmatrix}1+e^{-a\beta} & \sqrt{2}e^{-\beta} \\ \sqrt{2}e^{-\beta} & 1\end{smallmatrix}\bigr)$, whose trace is positive and whose determinant is $g(\beta):=1+e^{-a\beta}-2e^{-2\beta}$. Observe that $e^{2\beta}g(\beta)=e^{2\beta}+e^{-(a-2)\beta}-2$ is strictly convex on $[0,\infty)$ (its second derivative is $4e^{2\beta}+(a-2)^2e^{-(a-2)\beta}>0$), vanishes at $\beta=0$, has derivative $2-(a-2)=4-a<0$ at $\beta=0$, and tends to $+\infty$ as $\beta\to\infty$. Therefore $g(\beta)$ has a unique positive root $\beta_*(p)>0$, with $g(\beta)<0$ on $(0,\beta_*(p))$ and $g(\beta)>0$ on $(\beta_*(p),\infty)$. Theorem~\ref{thm:trichotomy} yields~(a).
 
-\emph{Proof of (b).} For $p\to 2^+$, set $h:=(p-2)\log 2\to 0^+$ and $\delta:=a-4=4(e^h-1)=4h+2h^2+O(h^3)$. Since $g(0)=0$ and $g(\delta/4)=(a^2/2-4)(\delta/4)^2-\delta(\delta/4)+O(\delta^3)=O(\delta^3)$ while $g'(\beta)>0$ for $\beta\ge \delta/8$, the root satisfies $\beta_*=O(\delta)$. Expanding $g(\beta_*)=0$ to third order and dividing by $\beta_*>0$ gives
+\emph{Proof of (b).} For $p\to 2^+$, set $h:=(p-2)\log 2\to 0^+$ and $\delta:=a-4=4(e^h-1)=4h+2h^2+O(h^3)$. Expanding $g(\beta)=1+e^{-(4+\delta)\beta}-2e^{-2\beta}$ at $\beta=\delta/2$ gives
+\[
+g(\delta/2) \;=\; -\delta(\delta/2) + \left(\frac{(4+\delta)^2}{2}-4\right)\frac{\delta^2}{4} + O(\delta^3) \;=\; \frac{1}{2}\delta^2 + O(\delta^3) \;>\; 0
+\]
+for all sufficiently small $\delta>0$. Because $g(0)=0$, $g(\beta)<0$ for sufficiently small $\beta>0$, and $g$ has a unique positive root $\beta_*$, it follows that $0<\beta_*<\delta/2$, so $\beta_*=O(\delta)$. Expanding $g(\beta_*)=0$ to third order and dividing by $\beta_*>0$ gives
 \[
 \delta \;=\; \left(\frac{(4+\delta)^2}{2}-4\right)\beta_* - \left(\frac{(4+\delta)^3}{6}-\frac{8}{3}\right)\beta_*^2 + O(\beta_*^3)
 \;=\; (4+4\delta)\beta_* - 8\beta_*^2 + O(\delta^3).
@@ -395,7 +400,11 @@ Iterating once from $\beta_*=\frac{\delta}{4}+O(\delta^2)$ yields $4\beta_* = \d
 \]
 Inverting gives $\eps_c(p)=1/\beta_* = h^{-1}(1+\frac{3}{2}h+O(h^2))=\frac{1}{(p-2)\log 2}+\frac{3}{2}+O(p-2)$.
 
-For $p\to\infty$, $a=2^p\to\infty$ and $2e^{-2\beta_*}=1+e^{-a\beta_*}\in(1,2)$ implies $\beta_*=\frac{\log 2}{2} - \frac{1}{2}\log(1+e^{-a\beta_*}) = \frac{\log 2}{2} - \frac{1}{2}e^{-a\beta_*}(1+o(1))$. Since $a(\beta_*-\frac{\log 2}{2})=O(a\,2^{-a/2})=o(1)$, we have $e^{-a\beta_*}=e^{-(a\log 2)/2}(1+o(1))=2^{-2^{p-1}}(1+o(1))$, and inverting $\beta_*$ gives~\eqref{eq:p-to-inf}.
+For $p\to\infty$, $a=2^p\to\infty$. Evaluating $g$ at $\beta=\frac{\log 2}{4}$ gives $g(\frac{\log 2}{4}) = 1 + 2^{-a/4} - \sqrt{2} < 0$ for all $p\ge 4$ (since $2^{-4}=0.0625<\sqrt{2}-1\approx 0.4142$). Because $g(\beta)<0$ on $(0,\beta_*)$ and $g(\beta)>0$ on $(\beta_*,\infty)$, this proves the uniform lower bound $\beta_*>\frac{\log 2}{4}$ for all $p\ge 4$, whence $e^{-a\beta_*} < 2^{-a/4}$. From $2e^{-2\beta_*}=1+e^{-a\beta_*}\in(1,2)$, we obtain
+\[
+0 \;<\; \frac{\log 2}{2} - \beta_* \;=\; \frac{1}{2}\log(1+e^{-a\beta_*}) \;\le\; \frac{1}{2}e^{-a\beta_*} \;<\; \frac{1}{2}\,2^{-a/4},
+\]
+so $a(\frac{\log 2}{2}-\beta_*)=O(a\,2^{-a/4})=o(1)$. Consequently $e^{-a\beta_*}=e^{-(a\log 2)/2}(1+o(1))=2^{-2^{p-1}}(1+o(1))$, giving $\beta_* = \frac{\log 2}{2} - \frac{1}{2}2^{-2^{p-1}}(1+o(1))$, and inverting $\beta_*$ yields~\eqref{eq:p-to-inf}.
 
 \emph{Proof of (c).} Given any $\eps>0$, choose $h\in(0,L/2]$ small enough that $\eps_c(p,h)=h^p/\beta_*(p)<\eps$, and embed three collinear points $\{x_0, x_0+hv, x_0+2hv\}\subset X$ ($\|v\|_2=1$) along the segment. By Part~(a) and Theorem~\ref{thm:trichotomy}(d), there exist probability measures $\alpha,\beta$ supported on these three points with $S_\eps(\alpha,\beta)<0$.
 \end{proof}
@@ -414,22 +423,22 @@ Let $C=C^\top\in\R^{n\times n}$ ($n\ge 2$) satisfy $C_{ii}=0<C_{ij}$ for all $i\
 Then:
 \begin{enumerate}
 \item[(a)] $\cB_+(C)=\{\beta>0:K_{1/\beta}\succeq 0\}$ is a closed \emph{additive subsemigroup} of $(0,\infty)$: if $\beta_1,\beta_2\in\cB_+(C)$, then $\beta_1+\beta_2\in\cB_+(C)$.
-\item[(b)] There exists a finite threshold $\beta_{\crit}(C)\ge 0$ such that $[\beta_{\crit}(C),\infty)\subseteq\cB_+(C)$. Moreover, if $\beta_0\in\cB_+(C)$, then by FitzGerald--Horn's theorem~\cite{FitzGeraldHorn1977}, every $\beta\ge (n-2)\beta_0$ lies in $\cB_+(C)$ (equivalently, $S_{\eps_0}\ge 0 \implies S_\eps\ge 0$ for all $\eps\le \eps_0/(n-2)$).
+\item[(b)] There exists a finite threshold $\beta_{\crit}(C)>0$ such that $[\beta_{\crit}(C),\infty)\subseteq\cB_+(C)$. For $n=2$, every such $C$ is CND and $\cB_+(C)=(0,\infty)$. For $n\ge 3$, if $\beta_0\in\cB_+(C)$, then by FitzGerald--Horn's theorem~\cite{FitzGeraldHorn1977}, every $\beta\ge (n-2)\beta_0$ lies in $\cB_+(C)$ (equivalently, $S_{\eps_0}\ge 0 \implies S_\eps\ge 0$ for all $\eps\in(0,\eps_0/(n-2)]$).
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-By Theorem~\ref{thm:trichotomy}, $\cB_+(C)=\{\beta>0:K_{1/\beta}\succeq 0\}$, which is closed in $(0,\infty)$ by continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta})$. Since $K_{1/(\beta_1+\beta_2)} = K_{1/\beta_1}\circ K_{1/\beta_2}$ (entrywise Hadamard product), the Schur product theorem immediately gives $\beta_1,\beta_2\in\cB_+(C)\implies\beta_1+\beta_2\in\cB_+(C)$. Because $C_{ii}=0$ and $c_{\min}:=\min_{i\neq j}C_{ij}>0$, Gershgorin's disk theorem gives $\lambda_{\min}(K_{1/\beta})\ge 1-(n-1)e^{-\beta c_{\min}}>0$ for all $\beta>\frac{\log(n-1)}{c_{\min}}$, proving finiteness of $\beta_{\crit}(C)$. Finally, if $\beta_0\in\cB_+(C)$, then $A:=K_{1/\beta_0}$ is an entrywise-positive $n\times n$ PSD matrix, so for any $\beta\ge(n-2)\beta_0$, the Hadamard power $K_{1/\beta}=A^{\circ(\beta/\beta_0)}$ is PSD by FitzGerald--Horn's critical exponent theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} (which proves $A^{\circ\gamma}\succeq 0$ for all $\gamma\ge n-2$).
+By Theorem~\ref{thm:trichotomy}, $\cB_+(C)=\{\beta>0:K_{1/\beta}\succeq 0\}$, which is closed in $(0,\infty)$ by continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta})$. Since $K_{1/(\beta_1+\beta_2)} = K_{1/\beta_1}\circ K_{1/\beta_2}$ (entrywise Hadamard product), the Schur product theorem immediately gives $\beta_1,\beta_2\in\cB_+(C)\implies\beta_1+\beta_2\in\cB_+(C)$. Because $C_{ii}=0$ and $c_{\min}:=\min_{i\neq j}C_{ij}>0$, Gershgorin's disk theorem gives $\lambda_{\min}(K_{1/\beta})\ge 1-(n-1)e^{-\beta c_{\min}}>0$ for all $\beta>\frac{\log(n-1)}{c_{\min}}$, proving the existence of a finite $\beta_{\crit}(C)>0$ with $[\beta_{\crit}(C),\infty)\subseteq\cB_+(C)$. For $n=2$, $K_{1/\beta}=\bigl(\begin{smallmatrix}1&e^{-\beta C_{12}}\\e^{-\beta C_{12}}&1\end{smallmatrix}\bigr)\succ 0$ for every $\beta>0$, so $\cB_+(C)=(0,\infty)$. For $n\ge 3$, if $\beta_0\in\cB_+(C)$, then $A:=K_{1/\beta_0}$ is an entrywise-positive $n\times n$ PSD matrix, so for any $\beta\ge(n-2)\beta_0$ (noting $n-2\ge 1$), the Hadamard power $K_{1/\beta}=A^{\circ(\beta/\beta_0)}$ is PSD by FitzGerald--Horn's critical exponent theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} (which proves $A^{\circ\gamma}\succeq 0$ for all $\gamma\ge n-2$).
 \end{proof}
 
 \begin{theorem}[Existence of open re-entrant positivity islands for all $n\ge 4$]
 \label{thm:reentrant}
-For every $n\ge 4$, there exists a symmetric non-negative zero-diagonal cost matrix $C=C^\top\in\R_{\ge 0}^{n\times n}$ ($C_{ii}=0<C_{ij}$ for $i\neq j$) whose Sinkhorn positivity set $\{\eps>0:S_\eps>0\text{ on off-diagonal}\}$ is \emph{disconnected}: there exist $0<\eps_3<\eps_2<\eps_1$ such that
+For every $n\ge 4$, there exists a symmetric non-negative zero-diagonal cost matrix $C=C^\top\in\R_{\ge 0}^{n\times n}$ ($C_{ii}=0<C_{ij}$ for $i\neq j$) whose Sinkhorn positivity set $\{\eps>0:S_\eps>0\text{ off-diagonal}\}$ is \emph{disconnected}: specifically, there exists a non-empty open re-entrant positivity island $(\eps_-,\eps_+)\subset(\frac{2}{3},\frac{4}{3})$ containing $\eps=1$ such that
 \begin{itemize}
-\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ for all $\eps>\eps_1$ (high-$\eps$ indefinite phase),
-\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(\eps_2,\eps_1)$ (open re-entrant positivity island),
-\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ for all $\eps\in(\eps_3,\eps_2)$ (intermediate re-entrant negative gap),
-\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(0,\eps_3)$ (low-$\eps$ positive-definite phase).
+\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ for all $\eps\ge \frac{4}{3}$ (high-$\eps$ indefinite regime),
+\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(\eps_-,\eps_+)$ (open re-entrant positivity island containing $\eps=1$),
+\item $\inf_{\alpha,\beta} S_\eps(\alpha,\beta)<0$ on a non-empty open interval containing $\eps=\frac{2}{3}$ (re-entrant negative gap strictly separating $(\eps_-,\eps_+)$ from the low-$\eps$ phase),
+\item $S_\eps(\alpha,\beta)>0$ for all $\alpha\neq\beta$ whenever $\eps\in(0,\frac{1}{2}]$ (low-$\eps$ positive-definite phase).
 \end{itemize}
 \end{theorem}
 
@@ -447,16 +456,22 @@ Consequently, the minimum eigenvalue shifts linearly:
 \label{eq:min-eig-shift}
 \lambda_{\min}\!\bigl(K_{1/\beta}(C_\delta)\bigr) \;=\; (1-\delta)^\beta\,\lambda_{\min}\!\bigl(A_0^{\circ\beta}\bigr) + \bigl(1-(1-\delta)^\beta\bigr).
 \end{equation}
-Choose $\delta:=2\times 10^{-4}$ (any $0<\delta<8\times 10^{-4}$ suffices). Evaluating~\eqref{eq:min-eig-shift} at four inverse temperatures gives:
+Choose $\delta:=2\times 10^{-4}$ (any $0<\delta<8\times 10^{-4}$ suffices). Evaluating~\eqref{eq:min-eig-shift} yields:
 \begin{enumerate}
-\item At $\beta=1/2$: $1-(1-\delta)^{1/2}\approx 1.0\times 10^{-4} < 3.55\times 10^{-2}(1-\delta)^{1/2}$, so $\lambda_{\min}(K_2(C_\delta))<-0.035<0$.
 \item At $\beta=1$: $\lambda_{\min}(A_0)=0$, so $\lambda_{\min}(K_1(C_\delta))=\delta=+2\times 10^{-4}>0$.
 \item At $\beta=3/2$: $1-(1-\delta)^{3/2}\approx 3.0\times 10^{-4} < 1.222\times 10^{-3}(1-\delta)^{3/2}$, so $\lambda_{\min}(K_{2/3}(C_\delta))=-9.22\times 10^{-4}<0$.
-\item For all $\beta\ge 2$: since $A_0\succeq 0$ is $4\times 4$ entrywise positive, FitzGerald--Horn's theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} guarantees $\lambda_{\min}(A_0^{\circ\beta})\ge 0$, whence $\lambda_{\min}(K_{1/\beta}(C_\delta))\ge 1-(1-\delta)^\beta>0$ for every $\beta\ge 2$.
+\item For all $\beta\in(0,3/4]$ (i.e.\ all $\eps\ge 4/3$): we must have $\lambda_{\min}(K_{1/\beta}(C_\delta))<0$! Indeed, if some $\beta_0\in(0,3/4]$ belonged to $\cB_+(C_\delta)$, then since $3/2\ge 2\beta_0=(4-2)\beta_0$, Theorem~\ref{thm:semigroup}(b) (FitzGerald--Horn for $n=4$) would force $3/2\in\cB_+(C_\delta)$, contradicting item~(2).
+\item For all $\beta\ge 2$ (i.e.\ all $\eps\in(0,1/2]$): since $A_0\succeq 0$ is $4\times 4$ entrywise positive, FitzGerald--Horn's theorem~\cite[Theorem~2.2]{FitzGeraldHorn1977} guarantees $\lambda_{\min}(A_0^{\circ\beta})\ge 0$, whence $\lambda_{\min}(K_{1/\beta}(C_\delta))\ge 1-(1-\delta)^\beta \ge 1-(1-\delta)^2 = \delta(2-\delta)>0$ for every $\beta\ge 2$.
 \end{enumerate}
-By continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta}(C_\delta))$ and the intermediate value theorem, there exist transition points $\beta_1\in(1/2,1)$, $\beta_2\in(1,3/2)$, and $\beta_3\in(3/2,2]$ (numerically $\beta_1\approx 0.998259$, $\beta_2\approx 1.060219$, $\beta_3\approx 1.927538$) such that $\lambda_{\min}(K_{1/\beta}(C_\delta))>0$ on $(\beta_1,\beta_2)\cup(\beta_3,\infty)$ and $\lambda_{\min}(K_{1/\beta}(C_\delta))<0$ on $(0,\beta_1)\cup(\beta_2,\beta_3)$ (moreover, for $\beta\in(0,\beta_1)$ we have $\lambda_{\min}(K_{1/\beta})<0$ at all $\beta<\beta_1$ sufficiently near $0$ since $C_\delta$ is not CND; setting $\eps_k:=1/\beta_k$ gives the four phases stated). By Theorem~\ref{thm:trichotomy}, the Sinkhorn positivity set is disconnected as claimed.
+By continuity of $\beta\mapsto\lambda_{\min}(K_{1/\beta}(C_\delta))$, letting $(\beta_-,\beta_+)\subset(\frac{3}{4},\frac{3}{2})$ be the open connected component of $\{\beta>0:\lambda_{\min}(K_{1/\beta}(C_\delta))>0\}$ containing $\beta=1$, and setting $\eps_-:=1/\beta_+$ and $\eps_+:=1/\beta_-$, Theorem~\ref{thm:trichotomy} establishes all four properties for $n=4$ (numerically $\beta_-\approx 0.998259$, $\beta_+\approx 1.060219$, and the low-$\eps$ threshold lies at $\beta_3\approx 1.927538<2$).
 
-For $n>4$, extend $C_\delta$ to an $n\times n$ symmetric cost $C_\delta^{(n)}$ by setting $C_{\delta,ii}^{(n)}=0$ and $C_{\delta,ij}^{(n)}=M$ whenever $\max(i,j)>4$. As $M\to\infty$, $K_{1/\beta}(C_\delta^{(n)})\to K_{1/\beta}(C_\delta)\oplus I_{n-4}$ uniformly on compact $\beta$-intervals, preserving the strict signs at $\beta\in\{1/2,1,3/2\}$ while maintaining $\lambda_{\min}\ge 1-(1-\delta)^\beta/2>0$ for all $\beta\ge 2$ once $M$ is chosen sufficiently large (by Gershgorin's theorem on the off-diagonal coupling blocks).
+For $n>4$, extend $C_\delta$ to an $n\times n$ symmetric cost $C_\delta^{(n)}$ by setting $C_{\delta,ii}^{(n)}=0$ and $C_{\delta,ij}^{(n)}=M$ whenever $\max(i,j)>4$, where $M>0$ is chosen large enough that $(n-1)e^{-M}<\frac{1}{2}\delta$ (which also ensures $(n-1)e^{-2M}<\frac{1}{2}\delta(2-\delta)$). Write $K_{1/\beta}(C_\delta^{(n)}) = \bigl(K_{1/\beta}(C_\delta)\oplus I_{n-4}\bigr) + E_M(\beta)$, where $E_M(\beta)$ has zero diagonal and off-diagonal entries bounded by $e^{-\beta M}$, hence $\|E_M(\beta)\|_{\op}\le (n-1)e^{-\beta M}$ by Gershgorin's disk theorem. Therefore:
+\begin{itemize}
+\item For every $\beta\in(0,\frac{3}{4}]\cup\{\frac{3}{2}\}$, Cauchy interlacing with the leading $4\times 4$ principal block $K_{1/\beta}(C_\delta)$ immediately yields $\lambda_{\min}(K_{1/\beta}(C_\delta^{(n)}))\le \lambda_{\min}(K_{1/\beta}(C_\delta))<0$ (independently of $M$).
+\item At $\beta=1$, Weyl's inequality gives $\lambda_{\min}(K_1(C_\delta^{(n)}))\ge \delta - (n-1)e^{-M} > \delta/2 > 0$.
+\item For every $\beta\ge 2$, $\lambda_{\min}(K_{1/\beta}(C_\delta)\oplus I_{n-4})\ge 1-(1-\delta)^\beta \ge \delta(2-\delta)$ and $\|E_M(\beta)\|_{\op}\le (n-1)e^{-2M}<\frac{1}{2}\delta(2-\delta)\le \frac{1}{2}(1-(1-\delta)^\beta)$, so Weyl's inequality gives $\lambda_{\min}(K_{1/\beta}(C_\delta^{(n)}))\ge \frac{1}{2}\bigl(1-(1-\delta)^\beta\bigr)>0$.
+\end{itemize}
+Taking the open connected component of $\beta=1$ inside $\{\beta>0:\lambda_{\min}(K_{1/\beta}(C_\delta^{(n)}))>0\}$ completes the proof for every $n\ge 4$.
 \end{proof}
 
 \begin{remark}[True metric spaces and re-entrancy]
@@ -466,9 +481,9 @@ Note that the cosine-log cost $C_\delta$ in Theorem~\ref{thm:reentrant} satisfie
 \section{High-Precision Numerical Verification}
 \label{sec:numerics}
 
-Every theorem and formula above has been independently verified via our reproducible suite (\texttt{scripts/verify\_sinkhorn.py}, \texttt{tests/test\_sinkhorn.py}) combining $50$-digit \texttt{mpmath} root-finding with log-domain Sinkhorn iterations converged to dual tolerance $10^{-14}$.
+Every theorem and formula above has been independently verified via our reproducible suite in \texttt{scripts/verify\_sinkhorn.py} and \texttt{tests/test\_sinkhorn.py}, combining $50$-digit \texttt{mpmath} root-finding with log-domain Sinkhorn iterations converged to dual tolerance $10^{-14}$.
 
-Across $30$ random $5\times 5$ symmetric cost matrices and random strictly positive base measures $\mu\in\Delta_5^+$, the analytical diagonal Hessian~\eqref{eq:exact-hessian} matches centered finite differences of $S_\eps(\mu+t\eta,\mu-t\eta)$ ($t=10^{-4}$) to maximum relative error $3.75\times 10^{-8}$. On $K_{2,3}$ at $\eps_c=2/\log 2=2.8853900818\dots$, both the interior affine zero-locus witness~\eqref{eq:flat-family} and the disjoint-support boundary witness $(\mu_A,\mu_B)$ yield $|S_{\eps_c}|<2.3\times 10^{-16}$, while at $\eps=1.02\,\eps_c$ our negative-Hessian construction yields $S_\eps=-3.1382434\times 10^{-9}$, matching the analytical prediction $2\eps\frac{\lambda_{\min}(S_\mu)}{1-\lambda_{\min}(S_\mu)^2}t^2=-3.1382438\times 10^{-9}$ to $7$ digits.
+Across $30$ random $5\times 5$ symmetric cost matrices and random strictly positive base measures $\mu\in\Delta_5^+$, the analytical diagonal Hessian~\eqref{eq:exact-hessian} matches centered finite differences of $S_\eps(\mu+t\eta,\mu-t\eta)$ ($t=10^{-4}$) to maximum relative error $3.75\times 10^{-8}$. On $K_{2,3}$ at $\eps_c=2/\log 2=2.8853900818\dots$, both the interior affine zero-locus witness~\eqref{eq:flat-family} (with $u=(1.2,0.9,1.1,0.8,1.3)$ and $t=0.2$) and the disjoint-support boundary witness $(\mu_A,\mu_B)$ yield $|S_{\eps_c}|<2.3\times 10^{-16}$, while at $\eps=1.02\,\eps_c$, taking the balanced scaling $u\propto(P_+,P_+,P_-,P_-,P_-)$ from the negative eigenvector of $K_\eps$ (giving $\mu_i=\tilde{u}_i(K_\eps\tilde{u})_i$), unit negative eigenvector $v$ of $S_\mu$ ($\lambda_{\min}(S_\mu)=-5.33153\times 10^{-4}$), $\eta=D_\mu^{1/2}v$, and step $t=10^{-3}$ yields $S_\eps(\mu+t\eta,\mu-t\eta)=-3.1382434\times 10^{-9}$, matching the analytical prediction $2\eps\frac{\lambda_{\min}(S_\mu)}{1-\lambda_{\min}(S_\mu)^2}t^2=-3.1382438\times 10^{-9}$ to $7$ digits.
 
 \begin{figure}[t]
 \centering
@@ -548,7 +563,7 @@ $N$ & $h=(N-1)^{-1}$ & $\eps_c(\text{grid})$ & $h^3\eps_c(3)$ & $\eps_c(\text{gr
 
 \begin{table}[t]
 \centering
-\caption{Direct Sinkhorn verification across all four phases of the $n=4$ FitzGerald--Horn cost $C_\delta$ ($\delta=2\times 10^{-4}$, Theorem~\ref{thm:reentrant}), with phase boundaries $\beta_1=0.998259$, $\beta_2=1.060219$, and $\beta_3=1.927538$.}
+\caption{Direct Sinkhorn verification across all four phases of the $n=4$ FitzGerald--Horn cost $C_\delta$ ($\delta=2\times 10^{-4}$, Theorem~\ref{thm:reentrant}), with numerical transition boundaries $\beta_1=0.998259$, $\beta_2=1.060219$, and $\beta_3=1.927538$. In indefinite regimes ($\beta\in\{0.90,1.50\}$), the witness column reports $S_\eps(\mu+10^{-2}\eta,\mu-10^{-2}\eta)$ along the negative eigenvector $\eta=D_\mu^{1/2}v$ of $S_\mu$ constructed from the negative eigenvector of $K_{1/\beta}$; in positive regimes ($\beta\in\{1.00,2.20\}$), it reports the minimum over $10$ independent $\operatorname{Dirichlet}(\bOne)$ pairs.}
 \label{tab:reentrant}
 \small
 \begin{tabular}{@{}lcccc@{}}
